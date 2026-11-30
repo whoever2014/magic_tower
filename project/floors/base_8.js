@@ -15,9 +15,9 @@ main.floors.base_8=
     [  1,370,  1,  1,  1,  1,  1, 81,  1,  1,  1, 81,  1],
     [  1,  0,  0,224,224,  0,  1,  0,  1, 21,  1,  0,  1],
     [  1,  1,  0,  1,  1, 82,  1,389,  1, 21,  1,  0,  1],
-    [  1,  0,  0,  0, 82, 82,  1,232,  1, 21,  1,224,  1],
-    [  1,  0, 40,  0,  1,  1,  1, 21,  1,  0,227,  0,  1],
-    [  1,  0,  0,  0,  1, 28, 27, 31,  1,  1,  1, 82,  1],
+    [  1,  0,  0,390, 82, 82,  1,370,  1, 21,  1,224,  1],
+    [  1,390, 40,  0,  1,  1,  1, 21,  1,  0,227,  0,  1],
+    [  1,  0,  0,390,  1, 28, 27, 31,  1,  1,  1, 82,  1],
     [  1,  1, 85,  1,  1,  1,  1,  1,  1, 21,  0,227,  1],
     [  1,222,  0,222,  1,  0,  0,  0,  1,  0,224,  0,  1],
     [  1,  0,  0,  0, 81,389,  0,224, 81,232,  0, 32,  1],
@@ -69,45 +69,34 @@ main.floors.base_8=
                 "time": 0
             }
         ],
-        "2,6": [
+        "2,5": [
             {
-                "type": "setBlock",
-                "number": "yellowWall",
-                "loc": [
-                    [
-                        2,
-                        5
-                    ]
-                ]
-            },
-            {
-                "type": "hide",
-                "time": 0
-            },
-            {
-                "type": "setBlock",
-                "number": "swordsmanRed",
-                "loc": [
-                    [
-                        2,
-                        7
-                    ]
-                ]
-            },
-            {
-                "type": "hide",
-                "loc": [
-                    [
-                        2,
-                        8
-                    ]
-                ],
-                "time": 0
-            },
-            {
-                "type": "waitAsync"
+                "type": "setValue",
+                "name": "flag:base8Secret",
+                "value": "1"
             }
         ],
+        "3,6": {
+            "trigger": null,
+            "enable": false,
+            "noPass": null,
+            "displayDamage": true,
+            "data": []
+        },
+        "1,7": {
+            "trigger": null,
+            "enable": false,
+            "noPass": null,
+            "displayDamage": true,
+            "data": []
+        },
+        "3,8": {
+            "trigger": null,
+            "enable": false,
+            "noPass": null,
+            "displayDamage": true,
+            "data": []
+        },
         "5,2": [
             {
                 "type": "while",
@@ -160,51 +149,6 @@ main.floors.base_8=
                     }
                 ]
             }
-        ],
-        "2,8": [
-            {
-                "type": "setBlock",
-                "number": "yellowWall",
-                "loc": [
-                    [
-                        2,
-                        5
-                    ]
-                ]
-            },
-            {
-                "type": "hide",
-                "loc": [
-                    [
-                        2,
-                        6
-                    ]
-                ],
-                "time": 0
-            },
-            {
-                "type": "setBlock",
-                "number": "swordsmanRed",
-                "loc": [
-                    [
-                        2,
-                        7
-                    ]
-                ]
-            },
-            {
-                "type": "hide",
-                "loc": [
-                    [
-                        2,
-                        8
-                    ]
-                ],
-                "time": 0
-            },
-            {
-                "type": "waitAsync"
-            }
         ]
     },
     "changeFloor": {
@@ -218,14 +162,75 @@ main.floors.base_8=
         }
     },
     "afterBattle": {
-        "2,7": [
+        "3,6": [
             {
-                "type": "openDoor",
+                "type": "insert",
                 "loc": [
-                    2,
-                    8
+                    1,
+                    7
                 ],
-                "floorId": "base_4"
+                "which": "afterBattle"
+            }
+        ],
+        "3,8": [
+            {
+                "type": "insert",
+                "loc": [
+                    1,
+                    7
+                ],
+                "which": "afterBattle"
+            }
+        ],
+        "1,7": [
+            {
+                "type": "if",
+                "condition": "!core.enemyExists(3,6)&&!core.enemyExists(1,7)&&!core.enemyExists(3,8)",
+                "true": [
+                    {
+                        "type": "if",
+                        "condition": "flag:base8ShieldTop==1",
+                        "true": [
+                            {
+                                "type": "openDoor",
+                                "loc": [
+                                    2,
+                                    5
+                                ]
+                            }
+                        ],
+                        "false": []
+                    },
+                    {
+                        "type": "if",
+                        "condition": "flag:base8ShieldRight>=1",
+                        "true": [
+                            {
+                                "type": "openDoor",
+                                "loc": [
+                                    4,
+                                    6
+                                ]
+                            }
+                        ],
+                        "false": []
+                    },
+                    {
+                        "type": "if",
+                        "condition": "flag:base8ShieldBottom==1",
+                        "true": [
+                            {
+                                "type": "openDoor",
+                                "loc": [
+                                    2,
+                                    9
+                                ]
+                            }
+                        ],
+                        "false": []
+                    }
+                ],
+                "false": []
             }
         ],
         "1,10": [
@@ -273,7 +278,149 @@ main.floors.base_8=
             }
         ]
     },
-    "afterGetItem": {},
+    "afterGetItem": {
+        "2,7": [
+            {
+                "type": "if",
+                "condition": "core.getBlockId(2,5)==null || core.getBlockId(2,5)=='none'",
+                "true": [
+                    {
+                        "type": "if",
+                        "condition": "flag:base8Secret==1",
+                        "true": [
+                            {
+                                "type": "setBlock",
+                                "number": "yellowWall",
+                                "loc": [
+                                    [
+                                        2,
+                                        5
+                                    ]
+                                ]
+                            }
+                        ],
+                        "false": [
+                            {
+                                "type": "hide",
+                                "loc": [
+                                    [
+                                        2,
+                                        5
+                                    ]
+                                ],
+                                "time": 0
+                            },
+                            {
+                                "type": "setValue",
+                                "name": "flag:base8ShieldTop",
+                                "value": "1"
+                            },
+                            {
+                                "type": "closeDoor",
+                                "id": "specialDoor",
+                                "loc": [
+                                    2,
+                                    5
+                                ]
+                            },
+                            {
+                                "type": "show",
+                                "loc": [
+                                    [
+                                        2,
+                                        5
+                                    ]
+                                ],
+                                "time": 0
+                            }
+                        ]
+                    }
+                ],
+                "false": []
+            },
+            {
+                "type": "if",
+                "condition": "core.getBlockId(4,6)==null",
+                "true": [
+                    {
+                        "type": "setValue",
+                        "name": "flag:base8ShieldRight",
+                        "value": "1"
+                    },
+                    {
+                        "type": "closeDoor",
+                        "id": "specialDoor",
+                        "loc": [
+                            4,
+                            6
+                        ]
+                    }
+                ],
+                "false": [
+                    {
+                        "type": "if",
+                        "condition": "core.getBlockId(4,6)=='blueDoor'",
+                        "true": [
+                            {
+                                "type": "setValue",
+                                "name": "flag:base8ShieldRight",
+                                "value": "2"
+                            },
+                            {
+                                "type": "setBlock",
+                                "number": "specialDoor",
+                                "loc": [
+                                    [
+                                        4,
+                                        6
+                                    ]
+                                ]
+                            }
+                        ],
+                        "false": []
+                    }
+                ]
+            },
+            {
+                "type": "if",
+                "condition": "core.getBlockId(2,9)==null",
+                "true": [
+                    {
+                        "type": "setValue",
+                        "name": "flag:base8ShieldBottom",
+                        "value": "1"
+                    },
+                    {
+                        "type": "closeDoor",
+                        "id": "specialDoor",
+                        "loc": [
+                            2,
+                            9
+                        ]
+                    }
+                ],
+                "false": []
+            },
+            {
+                "type": "show",
+                "loc": [
+                    [
+                        3,
+                        6
+                    ],
+                    [
+                        1,
+                        7
+                    ],
+                    [
+                        3,
+                        8
+                    ]
+                ],
+                "time": 500
+            }
+        ]
+    },
     "afterOpenDoor": {},
     "cannotMove": {},
     "width": 13,

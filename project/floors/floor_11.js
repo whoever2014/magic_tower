@@ -14,7 +14,7 @@ main.floors.floor_11=
     [  1,206,  1, 28,  1,123,  0,  0, 81,203,  0, 21,  1],
     [  1, 81,  1,  1,  1,  1, 81,  1,  1,  0,  0, 21,  1],
     [  1,  0,  0,  0,  0,  0,  0,  0,  1,  1, 81,  1,  1],
-    [  1,205,  1,  1,  1,  1, 81,  1,  1,  0,206,  0,  1],
+    [  1,205,  1,  1,  1,  1, 81,  1,  1,213,  0,213,  1],
     [  1,  0,  0,  1,  0,  1,206,  0,  1,  0,  0,  0,  1],
     [  1,  0,  0, 81,213,  1,  0,203,  1,213,  0,213,  1],
     [  1,  0,  0,  1,  0,  1,  1, 81,  1,  1, 85,  1,  1],
@@ -134,6 +134,66 @@ main.floors.floor_11=
                     }
                 ]
             }
+        ],
+        "9,5": {
+            "trigger": null,
+            "enable": false,
+            "noPass": null,
+            "displayDamage": true,
+            "data": []
+        },
+        "11,5": {
+            "trigger": null,
+            "enable": false,
+            "noPass": null,
+            "displayDamage": true,
+            "data": []
+        },
+        "10,5": [
+            {
+                "type": "closeDoor",
+                "id": "specialDoor",
+                "loc": [
+                    10,
+                    4
+                ]
+            },
+            {
+                "type": "closeDoor",
+                "id": "specialDoor",
+                "loc": [
+                    10,
+                    8
+                ]
+            },
+            {
+                "type": "show",
+                "loc": [
+                    [
+                        9,
+                        5
+                    ],
+                    [
+                        11,
+                        5
+                    ]
+                ],
+                "time": 500
+            },
+            {
+                "type": "hide",
+                "loc": [
+                    [
+                        10,
+                        5
+                    ],
+                    [
+                        10,
+                        7
+                    ]
+                ],
+                "time": 0
+            }
         ]
     },
     "changeFloor": {
@@ -150,48 +210,152 @@ main.floors.floor_11=
         }
     },
     "afterBattle": {
+        "9,5": [
+            {
+                "type": "if",
+                "condition": "!core.enemyExists(9,5)&&!core.enemyExists(11,5)&&!core.enemyExists(9,7)&&!core.enemyExists(11,7)",
+                "true": [
+                    {
+                        "type": "if",
+                        "condition": "core.getBlockId(10,8)=='specialDoor'",
+                        "true": [
+                            {
+                                "type": "openDoor",
+                                "loc": [
+                                    10,
+                                    8
+                                ]
+                            }
+                        ],
+                        "false": []
+                    },
+                    {
+                        "type": "if",
+                        "condition": "core.getBlockId(10,4)=='specialDoor'",
+                        "true": [
+                            {
+                                "type": "openDoor",
+                                "loc": [
+                                    10,
+                                    4
+                                ]
+                            }
+                        ],
+                        "false": []
+                    }
+                ],
+                "false": []
+            }
+        ],
+        "11,5": [
+            {
+                "type": "if",
+                "condition": "!core.enemyExists(9,5)&&!core.enemyExists(11,5)&&!core.enemyExists(9,7)&&!core.enemyExists(11,7)",
+                "true": [
+                    {
+                        "type": "if",
+                        "condition": "core.getBlockId(10,8)=='specialDoor'",
+                        "true": [
+                            {
+                                "type": "openDoor",
+                                "loc": [
+                                    10,
+                                    8
+                                ]
+                            }
+                        ],
+                        "false": []
+                    },
+                    {
+                        "type": "if",
+                        "condition": "core.getBlockId(10,4)=='specialDoor'",
+                        "true": [
+                            {
+                                "type": "openDoor",
+                                "loc": [
+                                    10,
+                                    4
+                                ]
+                            }
+                        ],
+                        "false": []
+                    }
+                ],
+                "false": []
+            }
+        ],
         "9,7": [
             {
                 "type": "if",
-                "condition": "flag:doorF11==1",
+                "condition": "!core.enemyExists(9,5)&&!core.enemyExists(11,5)&&!core.enemyExists(9,7)&&!core.enemyExists(11,7)",
                 "true": [
                     {
-                        "type": "openDoor",
-                        "loc": [
-                            10,
-                            8
-                        ]
+                        "type": "if",
+                        "condition": "core.getBlockId(10,8)=='specialDoor'",
+                        "true": [
+                            {
+                                "type": "openDoor",
+                                "loc": [
+                                    10,
+                                    8
+                                ]
+                            }
+                        ],
+                        "false": []
+                    },
+                    {
+                        "type": "if",
+                        "condition": "core.getBlockId(10,4)=='specialDoor'",
+                        "true": [
+                            {
+                                "type": "openDoor",
+                                "loc": [
+                                    10,
+                                    4
+                                ]
+                            }
+                        ],
+                        "false": []
                     }
                 ],
-                "false": [
-                    {
-                        "type": "addValue",
-                        "name": "flag:doorF11",
-                        "value": "1"
-                    }
-                ]
+                "false": []
             }
         ],
         "11,7": [
             {
                 "type": "if",
-                "condition": "flag:doorF11==1",
+                "condition": "!core.enemyExists(9,5)&&!core.enemyExists(11,5)&&!core.enemyExists(9,7)&&!core.enemyExists(11,7)",
                 "true": [
                     {
-                        "type": "openDoor",
-                        "loc": [
-                            10,
-                            8
-                        ]
+                        "type": "if",
+                        "condition": "core.getBlockId(10,8)=='specialDoor'",
+                        "true": [
+                            {
+                                "type": "openDoor",
+                                "loc": [
+                                    10,
+                                    8
+                                ]
+                            }
+                        ],
+                        "false": []
+                    },
+                    {
+                        "type": "if",
+                        "condition": "core.getBlockId(10,4)=='specialDoor'",
+                        "true": [
+                            {
+                                "type": "openDoor",
+                                "loc": [
+                                    10,
+                                    4
+                                ]
+                            }
+                        ],
+                        "false": []
                     }
                 ],
-                "false": [
-                    {
-                        "type": "addValue",
-                        "name": "flag:doorF11",
-                        "value": "1"
-                    }
-                ]
+                "false": []
             }
         ]
     },
@@ -203,6 +367,16 @@ main.floors.floor_11=
                     10,
                     8
                 ]
+            },
+            {
+                "type": "hide",
+                "loc": [
+                    [
+                        10,
+                        5
+                    ]
+                ],
+                "time": 500
             }
         ]
     },

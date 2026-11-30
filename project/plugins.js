@@ -832,7 +832,8 @@ var plugins_bb40132b_638b_4a9f_b028_d3fe47acc8d1 =
 		};
 	};
 
-	this.battle_heroInfo = function (hero, enemy) {
+	// hitNo：这是本场战斗勇士的第几次攻击（二连击算同一次）；勇者开场特效要用
+	this.battle_heroInfo = function (hero, enemy, hitNo) {
 		if (!hero) hero = core.status.hero;
 		// 攻击次数
 		var times = 1;
@@ -874,22 +875,16 @@ var plugins_bb40132b_638b_4a9f_b028_d3fe47acc8d1 =
 		if (hero_per_damage <= 0 && (hero_atk + atkm >= mon_def)) {
 			hero_per_damage = 0;
 		}
-		if (core.plugin.hasProof('brave')){
-			crit = true;
-	            hero_per_damage += Math.ceil(0.25*hero_per_damage);
-		}
-		if (core.plugin.hasProof('brave')){
-			if(core.getFlag('proof_lv') > 1) {
-				times = 2;
-			}
-		}
-
+		// 勇者：一阶每次攻击伤害 ×1.25；二阶同一阶，并且每次攻击都是二连击；三阶同二阶，并且每一击附加攻击力 12% 的真实伤害
 		if (core.plugin.hasProof('brave')) {
-			if(core.getFlag('proof_lv') == 3){
-				var extraDamage = Math.ceil(hero_atk*0.12);
-				hero_per_damage += extraDamage;
-				extra = true;
+			crit = true;
+			var braveLv = core.getFlag('proof_lv', 1);
+			hero_per_damage += Math.ceil(0.25 * hero_per_damage);
+			if (braveLv >= 2) {
+				times = 2;
+				if (hitNo == 1) extra = true; // 开场第一次攻击放一次特效
 			}
+			if (braveLv >= 3) hero_per_damage += Math.ceil(0.12 * hero_atk);
 		}
 
 
@@ -900,7 +895,6 @@ var plugins_bb40132b_638b_4a9f_b028_d3fe47acc8d1 =
 
 		return {
 			"mon_atk": mon_atk,
-			"extraDamage": extraDamage,
 			"hpd": hpd,
 			"hero_per_damage": hero_per_damage,
 			"jf": jf,
@@ -1066,7 +1060,7 @@ var plugins_bb40132b_638b_4a9f_b028_d3fe47acc8d1 =
 			size = info.size;
 		var bx2 = width - bx - size;
 		core.status.hero.battle_heroTurn++;
-		var info = core.battle_heroInfo(null, enemy);
+		var info = core.battle_heroInfo(null, enemy, core.status.hero.battle_heroTurn);
 		var times = info.times;
 		var attackTimes = 0;
 		var heroBox_x = (bx2 + left + size / 2) / 32 - 0.5,
@@ -1079,10 +1073,11 @@ var plugins_bb40132b_638b_4a9f_b028_d3fe47acc8d1 =
 			heroBox_x = core.getHeroLoc('x'); heroBox_y = core.getHeroLoc('y');
 		}
 		// 回合结束 执行该回合战斗
+		var simEnemyHp = enemy.hp; // 连击时怪物倒下就不再打下一击
 		while (times > 0) {
 			var todo = [];
 			attackTimes++;
-			var info = core.battle_heroInfo(null, enemy);
+			var info = core.battle_heroInfo(null, enemy, core.status.hero.battle_heroTurn);
 
 			var hero_per_damage = info.hero_per_damage,
 				animate = info.animate;
@@ -1113,6 +1108,8 @@ var plugins_bb40132b_638b_4a9f_b028_d3fe47acc8d1 =
 				"function": "function(){core.battle_damageAnimate('hero', " + hero_per_damage + ")}"
 			})
 			times--;
+			simEnemyHp -= hero_per_damage;
+			if (simEnemyHp <= 0) times = 0;
 			if (todo.length > 0) {
 				todo.push({
 					"type": "while",
@@ -1205,8 +1202,7 @@ var plugins_bb40132b_638b_4a9f_b028_d3fe47acc8d1 =
 
 			var info = core.battle_heroInfo(null, enemy);
 			var jf = info.jf;
-			var extraDamage = info.extraDamage,
-				mon_atk = info.mon_atk,
+			var mon_atk = info.mon_atk,
 				hero_per_damage = info.hero_per_damage,
 				hpd = info.hpd;
 
@@ -1243,7 +1239,7 @@ var plugins_bb40132b_638b_4a9f_b028_d3fe47acc8d1 =
 				proofAnimate = "tyrant";
 				prooaAnimate = "tyrantfang";
 				proovAnimate = "bzz2";
-				var tyrantDamage;
+				var tyrantDamage, tyrantHit = null;
 				if (per_damage == 0) {
 					todo.push({ "type": "stopSound" })			
 					todo.push({
@@ -1253,76 +1249,55 @@ var plugins_bb40132b_638b_4a9f_b028_d3fe47acc8d1 =
 							"loc": [heroBox_x, heroBox_y]
 					});
 				}
-				if (lv == 3) {
-					if (!core.hasSpecial(enemy, 2)) {
-						tyrantDamage = Math.ceil(0.25*core.getRealStatus('atk'))+Math.ceil(0.1*core.getRealStatus('atk'));
-						simEnemyHp = Math.max(0, simEnemyHp - tyrantDamage);
-						todo.push({ "type": "function", "function": "function(){var e=core.status.hero.battle_enemy;if(e)e.hp=Math.max(0,e.hp-" + tyrantDamage + ");}" });
-						todo.push({
-							"type": "animate",
-							"name": proovAnimate,
-							"async": true,
-							"loc": [enemyBox_x, enemyBox_y]
-						});
-					}
-				}
-				else if (lv == 2) {
-					if (!core.hasSpecial(enemy, 2)) {
-						tyrantDamage = Math.ceil(0.25*core.getRealStatus('atk'));
-						//tyrantDamage = Math.min(Math.ceil(0.12*core.status.hero.def),tyrantDamage);
-						todo.push({
-							"type": "animate",
-							"name": proofAnimate,
-							"async": true,
-							"loc": [enemyBox_x, enemyBox_y]
-						});
-						simEnemyHp = Math.max(0, simEnemyHp - tyrantDamage);
-						todo.push({ "type": "function", "function": "function(){var e=core.status.hero.battle_enemy;if(e)e.hp=Math.max(0,e.hp-" + tyrantDamage + ");}" });
-					}
-				}
+				// 霸者（对魔攻无效）：一阶受击时防御 ×1.25；二阶同一阶，并且受击时反击这一击伤害的 25%（没受伤就是 0）；三阶反击再加自身防御力的 25%（没受伤也有）
 				if (!core.hasSpecial(enemy, 2)) {
+					tyrantHit = core.battle_enemyInfo({
+						"def": Math.ceil(core.status.hero.def * 1.25)
+					}, enemy).per_damage;
+					per_damage = tyrantHit;
+					if (lv >= 2) {
+						tyrantDamage = Math.ceil(0.25 * tyrantHit) + (lv >= 3 ? Math.ceil(0.25 * core.getRealStatus('def')) : 0);
+						if (tyrantDamage > 0) {
+							todo.push({
+								"type": "animate",
+								"name": lv >= 3 ? proovAnimate : proofAnimate,
+								"async": true,
+								"loc": [enemyBox_x, enemyBox_y]
+							});
+							simEnemyHp = Math.max(0, simEnemyHp - tyrantDamage);
+							todo.push({ "type": "function", "function": "function(){var e=core.status.hero.battle_enemy;if(e)e.hp=Math.max(0,e.hp-" + tyrantDamage + ");}" });
+						}
+					}
 					todo.push({
 						"type": "animate",
 						"name": prooaAnimate,
 						"async": true,
 						"loc": [heroBox_x, heroBox_y]
 					});
-					per_damage = core.battle_enemyInfo({
-						"def": Math.ceil(core.status.hero.def + core.getRealStatus('atk') * 0.25)
-					}, enemy).per_damage;
-					if (per_damage == 0 && (hpd > 0 || tyrantDamage >0)) {
+					if (tyrantHit == 0 && (hpd > 0 || tyrantDamage >0)) {
 						enemy.hp = 0; simEnemyHp = 0;
 					}
 				}
 
 			}
-			var rawHit = per_damage;
+			// 打不破防直接获胜的判断用
+			var rawHit = tyrantHit != null ? tyrantHit : per_damage;
 			if (core.plugin.hasProof('sage')) {
-				// 贤者：生命护盾（本场第一次受到的伤害减少 50%），之后受到的伤害 ×0.75
+				// 贤者：一阶受到的伤害 ×0.75；二阶同一阶，并且每次受击怪物损失当前生命的 25%；三阶同二阶，并且回复等量生命
 				if (per_damage == 0) {
 					todo.push({ "type": "stopSound" })
 					todo.push({ "type": "animate", "name": sfAnimate, "async": true, "loc": [heroBox_x, heroBox_y] });
 				}
-				var sageHealHit = false; // 二阶起护盾触发的这一击（用护盾音效）
-				if ((flags.sageShield || 0) < (lv >= 3 ? 2 : 1)) {
-					// 生命护盾：本场战斗前 1 次（三阶前 2 次）受击时触发。一阶：这一击伤害减少 50%；二阶起：抵消这一击，并对怪物造成其当前生命 25% 的伤害（不吸取、不回复）
-					flags.sageShield = (flags.sageShield || 0) + 1;
-					var sageRaw = per_damage;
-					per_damage = Math.floor(sageRaw * 0.5);
-					if (lv >= 2) {
-						per_damage = 0;
-						sageHealHit = true;
-						var sageHurt = Math.ceil(simEnemyHp * 0.25);
-						simEnemyHp -= sageHurt;
-						todo.push({ "type": "function", "function": "function(){var e=core.status.hero.battle_enemy;if(e)e.hp=Math.max(0,e.hp-" + sageHurt + ");}" });
-						todo.push({ "type": "animate", "name": shAnimate, "async": true, "loc": [heroBox_x, heroBox_y] });
-					}
-					if (per_damage == 0) animate = "miss";
+				per_damage = Math.floor(per_damage * 0.75);
+				if (lv >= 2) {
+					var sageHurt = Math.ceil(simEnemyHp * 0.25);
+					simEnemyHp -= sageHurt;
+					todo.push({ "type": "function", "function": "function(){var e=core.status.hero.battle_enemy;if(e)e.hp=Math.max(0,e.hp-" + sageHurt + ");}" });
+					if (lv >= 3) todo.push({ "type": "function", "function": "function(){core.status.hero.hp+=" + sageHurt + ";core.updateStatusBar();}" });
+					todo.push({ "type": "animate", "name": shAnimate, "async": true, "loc": [heroBox_x, heroBox_y] });
 				} else {
-					per_damage = Math.floor(per_damage*0.75);
+					todo.push({ "type": "animate", "name": sanlAnimate, "async": true, "loc": [heroBox_x, heroBox_y] });
 				}
-				// 非护盾的受击：各阶音效都与一阶一样
-				if (!sageHealHit) todo.push({ "type": "animate", "name": sanlAnimate, "async": true, "loc": [heroBox_x, heroBox_y] });
 			}
 
 			if (animate == "miss") {
@@ -1661,19 +1636,6 @@ var plugins_bb40132b_638b_4a9f_b028_d3fe47acc8d1 =
 		if (rid == 'blackMagician' && core.status.floorId == 'phant_10' && x == 6 && y == 6 && core.hasFlag('proof')) bossProofUp('proofUpMage', 3);
 		return r;
 	};
-	// 地下 4 层的骑士剑 (2,2)、骑士盾 (2,10)：从地下 5 层走暗道去地下 11 层以后才出现（两周目一样）
-	// 只出现一次：这两格有事件条目，捡走后图块只是被隐藏，再 show 就会重新刷出来
-	this.showKnightGear = function (floorId) {
-		if (core.hasFlag('knightGearShown')) return;
-		core.setFlag('knightGearShown', 1);
-		var oldSave = core.hasFlag('enteredB11Altar'); // 走过暗道却没有 knightGearShown：旧存档，不知道捡没捡过
-		var rank = function (flag) { return +(String(core.getFlag(flag, '')).match(/\d$/) || [0])[0]; };
-		[[2, 2, 'curWeapon'], [2, 10, 'curArmor']].forEach(function (p) {
-			if (oldSave && rank(p[2]) >= 3) return; // 已经装备骑士级或更好的，说明捡过了
-			var b = core.getBlock(p[0], p[1], floorId, true);
-			if (b && b.block.disable) core.showBlock(p[0], p[1], floorId);
-		});
-	};
 	// 打败奴隶主（地下 5 层）：记下 flag，二周目 20 层四角法阵要用
 	var _afterBattleSlaveMaster = core.events.afterBattle;
 	core.events.afterBattle = function (enemyId, x, y, callback) {
@@ -1732,13 +1694,8 @@ var plugins_bb40132b_638b_4a9f_b028_d3fe47acc8d1 =
 			if (toMagic && !fromMagic) { core.plugin.magicSnapshot(); core.plugin.magicEnterState(); }
 			else if (!toMagic && fromMagic) core.plugin.magicRestore();
 		}
-		// 已经走过暗道（旧存档、或上次没刷出来）时，进地下 4 层补上骑士剑盾
-		if (!fromLoad && /^base_(plus_)?4$/.test(floorId) && core.hasFlag('enteredB11Altar')) {
-			try { core.plugin.showKnightGear(floorId); } catch (e) { }
-		}
 		// 二周目：从地下 5 层走暗道（传送点）去地下 11 层，记为“走了暗道”；还没打败黑暗骑士的话，20 层四角的法阵重新熄灭
 		if (!fromLoad && /^base_(plus_)?11$/.test(floorId) && core.status.floorId == floorId.replace('11', '5')) {
-			core.plugin.showKnightGear(floorId.replace('11', '4')); // 走暗道 = 选择先打骑士区域：地下 4 层的骑士剑、骑士盾出现
 			core.setFlag('enteredB11Altar', 1);
 			// 一周目：章还没到二阶时，20 层的幻境入口关掉（落地就生效，不用等走到杰克那一格）
 			if (core.getFlag('round2', 0) != 1 && core.getFlag('proof_lv', 0) < 2) {
@@ -2045,7 +2002,6 @@ var plugins_bb40132b_638b_4a9f_b028_d3fe47acc8d1 =
 
 			core.status.hero.isBattling = true;
 			flags.battleSpeed = 9;
-			flags.sageShield = 0; // 贤者之证：每场战斗重新计算第一击
 			flags.enemyHp = (core.status.hero.battle_enemy || {}).hp; // 贤者三阶按怪物满血的 1/3 计算
 			// 回合数
 			core.status.hero.battle_heroTurn = 0;
@@ -2153,17 +2109,17 @@ var plugins_bb40132b_638b_4a9f_b028_d3fe47acc8d1 =
 	// 在道具栏点章：查看身上每一枚章各阶的能力（当前阶标出来）
 	var PROOF_INFO = {
 		brave: { name: '勇者之证', lv: [
-			'每次攻击伤害增加25%。',
-			'每次攻击伤害增加25%；每回合攻击两次。',
-			'每次攻击伤害增加25%，再额外造成攻击力12%的伤害（无视防御）；每回合攻击两次。'] },
+			'每次攻击伤害×1.25。',
+			'每次攻击伤害×1.25；每次攻击都是二连击。',
+			'每次攻击伤害×1.25；每次攻击都是二连击；每一击附加攻击力12%的真实伤害（无视防御）。'] },
 		sage: { name: '贤者之证', lv: [
-			'生命护盾：每场战斗第一次受到的伤害减少50%；之后受到的伤害减少25%。',
-			'生命护盾：每场战斗第一次受到的攻击被抵消，并对怪物造成其当前生命25%的伤害；之后受到的伤害减少25%。',
-			'生命护盾×2：每场战斗前两次受到的攻击被抵消，并各对怪物造成其当前生命25%的伤害；之后受到的伤害减少25%。'] },
+			'受到的伤害减少25%。',
+			'受到的伤害减少25%；每次受到攻击，怪物损失当前生命的25%。',
+			'受到的伤害减少25%；每次受到攻击，怪物损失当前生命的25%，并且你回复等量生命。'] },
 		tyrant: { name: '霸者之证', lv: [
-			'受击时防御力按“当前防御 + 攻击的25%”计算。对魔法攻击无效。',
-			'受击时防御力按“当前防御 + 攻击的25%”计算；每次受击反击自身攻击力的25%。对魔法攻击无效。',
-			'受击时防御力按“当前防御 + 攻击的25%”计算；每次受击反击自身攻击力的35%。对魔法攻击无效。'] }
+			'受击时防御力×1.25。对魔法攻击无效。',
+			'受击时防御力×1.25；受到伤害时反击这一击伤害的25%（没受伤不反击）。对魔法攻击无效。',
+			'受击时防御力×1.25；受到攻击时反击这一击伤害的25% + 自身防御力的25%（没受伤也会反击防御力的25%）。对魔法攻击无效。'] }
 	};
 	this.showProofInfo = function (itemId) {
 		if (!core.hasFlag('proof')) {

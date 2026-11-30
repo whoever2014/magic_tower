@@ -7,7 +7,7 @@ main.floors.base_16=
     "canUseQuickShop": true,
     "defaultGround": "ground",
     "images": [],
-    "item_ratio": 8,
+    "item_ratio": 5,
     "map": [
     [  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1],
     [  1,  0, 26,  0,  1, 63,  0, 63,  1,246,  0,246,  1, 32,  0,  1,  0,  0,  0,  0,  0,  0,  0,  0,  1,  0,204,  0,  0,  0,  0,  0,  0,  0,207,  0,  1],
@@ -18,7 +18,7 @@ main.floors.base_16=
     [  1,  1, 85,  1,  1,  0, 27, 28,  1,  0,204, 31,  1, 21, 21,  1,  0,  1,  0,  1, 32,  1, 81,  1,  1,  0,  1, 27, 31,  1,  0, 21,204,  1,  0,204,  1],
     [  1,223,  0,223,  1,230,  1,  1,  1,  1, 81,  1,  1,  1,  1,  1,  0,207,  0,  1,395,  1,  0,  0,  0,  0,  1,  1,  1,  1,  0,  1,  1,  1,  0,  1,  1],
     [  1,  0,  0,  0,  1, 81,  1,  0,  0,  0,  0,  0,  0,  0,  1,  0,  0,  1,  0,  1,  0, 81,204,  0,  1,  0,  1, 28, 32,  1,  0,  0,  1,  0,  0,246,  1],
-    [  1,  1, 81,  1,  1, 81,  1,  0,  1,  1, 81,  1,  1,  0, 81,204,  0, 81,  0,  1, 81,  1, 21, 28,  1,395,  1, 21,  0, 82,  0,  0,  1,246,  0,  0,  1],
+    [  1,  1, 81,  1,  1,325,  1,  0,  1,  1, 81,  1,  1,  0, 81,204,  0, 81,  0,  1, 81,  1, 21, 28,  1,395,  1, 21,  0, 82,  0,  0,  1,246,  0,  0,  1],
     [  1,  0,  0,  0,  1, 81,  1,204,  1,  0,395,  0,  1,  0,  1,  1,  0,  1,  0,  1,207,  1,  1,  1,  1, 21,  1,  1,231,  1,246,  1,  1,  1,  1, 82,  1],
     [  1,121,  0,395, 81,  0,  0,  0,  1, 21, 32, 21,  1,  0, 82,  0,  0,  1,  0,  1, 21, 27,  1,  0,  1, 31,  1,  0,  0,  0,  0,  1, 31,  0,204,  0,  1],
     [  1,  1,  1,  1,  1,  1,  1,  0,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  0,  1,  1,  1,  1,  0,  1,  1,  1,  1,  1,  1,  1,  1,  1,  0,  1,  1,  1],
@@ -238,24 +238,24 @@ main.floors.base_16=
         "2,13": [
             {
                 "type": "choices",
-                "text": "\t[祭坛,blueShop]年轻的勇者啊，如果你可以供奉${(flag:buyTimeB11+6)*(flag:buyTimeB11+7)*10+20}金币的话，我可以提升你的能力！",
+                "text": "\t[祭坛,blueShop]年轻的勇者啊，如果你可以供奉${(flag:buyTimeB11+5)*(flag:buyTimeB11+6)*10+20}金币的话，我可以提升你的能力！",
                 "choices": [
                     {
-                        "text": "攻击+16",
+                        "text": "攻击+10",
                         "action": [
                             {
                                 "type": "if",
-                                "condition": "status:money>=(flag:buyTimeB11+6)*(flag:buyTimeB11+7)*10+20",
+                                "condition": "status:money>=(flag:buyTimeB11+5)*(flag:buyTimeB11+6)*10+20",
                                 "true": [
                                     {
                                         "type": "setValue",
                                         "name": "status:atk",
-                                        "value": "status:atk+16"
+                                        "value": "status:atk+10"
                                     },
                                     {
                                         "type": "setValue",
                                         "name": "status:money",
-                                        "value": "status:money-((flag:buyTimeB11+6)*(flag:buyTimeB11+7)*10+20)"
+                                        "value": "status:money-((flag:buyTimeB11+5)*(flag:buyTimeB11+6)*10+20)"
                                     },
                                     {
                                         "type": "addValue",
@@ -277,21 +277,21 @@ main.floors.base_16=
                         ]
                     },
                     {
-                        "text": "防御+32",
+                        "text": "防御+20",
                         "action": [
                             {
                                 "type": "if",
-                                "condition": "status:money>=(flag:buyTimeB11+6)*(flag:buyTimeB11+7)*10+20",
+                                "condition": "status:money>=(flag:buyTimeB11+5)*(flag:buyTimeB11+6)*10+20",
                                 "true": [
                                     {
                                         "type": "setValue",
                                         "name": "status:def",
-                                        "value": "status:def+32"
+                                        "value": "status:def+20"
                                     },
                                     {
                                         "type": "setValue",
                                         "name": "status:money",
-                                        "value": "status:money-((flag:buyTimeB11+6)*(flag:buyTimeB11+7)*10+20)"
+                                        "value": "status:money-((flag:buyTimeB11+5)*(flag:buyTimeB11+6)*10+20)"
                                     },
                                     {
                                         "type": "addValue",

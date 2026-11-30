@@ -7,7 +7,7 @@ main.floors.base_1=
     "canUseQuickShop": true,
     "defaultGround": "ground",
     "images": [],
-    "item_ratio": 4,
+    "item_ratio": 3,
     "map": [
     [  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1],
     [  1, 87,  0, 22,  1, 27,  1, 21, 22, 21,  1, 28,  1],

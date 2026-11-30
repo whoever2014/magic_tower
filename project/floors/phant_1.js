@@ -17,14 +17,14 @@ main.floors.phant_1=
         "5,11": [
             {
                 "type": "choices",
-                "text": "\t[精灵,spirit]你好呀，勇者。献给我${(flag:buyTimeB11+6)*(flag:buyTimeB11+7)*10+20}金币，我就把星光的力量分给你。",
+                "text": "\t[精灵,spirit]你好呀，勇者。献给我${(flag:buyTimeB11+5)*(flag:buyTimeB11+6)*10+20}金币，我就把星光的力量分给你。",
                 "choices": [
                     {
                         "text": "攻击+8",
                         "action": [
                             {
                                 "type": "if",
-                                "condition": "status:money>=(flag:buyTimeB11+6)*(flag:buyTimeB11+7)*10+20",
+                                "condition": "status:money>=(flag:buyTimeB11+5)*(flag:buyTimeB11+6)*10+20",
                                 "true": [
                                     {
                                         "type": "setValue",
@@ -34,7 +34,7 @@ main.floors.phant_1=
                                     {
                                         "type": "setValue",
                                         "name": "status:money",
-                                        "value": "status:money-((flag:buyTimeB11+6)*(flag:buyTimeB11+7)*10+20)"
+                                        "value": "status:money-((flag:buyTimeB11+5)*(flag:buyTimeB11+6)*10+20)"
                                     },
                                     {
                                         "type": "addValue",
@@ -68,7 +68,7 @@ main.floors.phant_1=
                         "action": [
                             {
                                 "type": "if",
-                                "condition": "status:money>=(flag:buyTimeB11+6)*(flag:buyTimeB11+7)*10+20",
+                                "condition": "status:money>=(flag:buyTimeB11+5)*(flag:buyTimeB11+6)*10+20",
                                 "true": [
                                     {
                                         "type": "setValue",
@@ -78,7 +78,7 @@ main.floors.phant_1=
                                     {
                                         "type": "setValue",
                                         "name": "status:money",
-                                        "value": "status:money-((flag:buyTimeB11+6)*(flag:buyTimeB11+7)*10+20)"
+                                        "value": "status:money-((flag:buyTimeB11+5)*(flag:buyTimeB11+6)*10+20)"
                                     },
                                     {
                                         "type": "addValue",

@@ -145,7 +145,7 @@ main.floors.phant_10=
                 "type": "setEnemy",
                 "id": "blueKnight",
                 "name": "hp",
-                "value": "core.material.enemys.blueKnight.hp*2-2"
+                "value": "core.material.enemys.blueKnight.hp*2"
             },
             {
                 "type": "setEnemy",

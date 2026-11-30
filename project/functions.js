@@ -847,31 +847,30 @@ var functions_d6ad677b_427a_4623_b50f_a445a3b0ef8a =
 	var lv = core.getFlag('proof_lv', 0);
 	// 持有的章同时生效（勇者 / 贤者 / 霸者）
 	var hasProof = function (k) { return core.plugin.hasProof ? core.plugin.hasProof(k) : String(core.getFlag('proof', '')).indexOf(k) >= 0; };
-	// 勇者：攻击伤害 +25%，三阶再加攻击的 12%，二阶起每回合攻击两次
-	if (hasProof('brave')) {
-		hero_per_damage += Math.ceil(0.25 * hero_per_damage);
-		if (lv == 3) hero_per_damage += Math.ceil(0.12 * hero_atk);
-		if (lv > 1) hero_turn = 2;
-	}
-	// 霸者（对魔攻无效）：受击时防御按“防御 + 攻击的25%”算；二阶起每次受击反击自身攻击力的25%，三阶再加自身攻击力的10%
+	// 勇者：一阶每次攻击伤害 ×1.25；二阶同一阶，并且每次攻击都是二连击；三阶同二阶，并且每一击附加攻击力 12% 的真实伤害（与实战 battle_heroInfo 一致）
+	var bLv = hasProof('brave') ? lv : 0;
+	if (bLv) hero_per_damage += Math.ceil(0.25 * hero_per_damage);
+	if (bLv >= 2) hero_turn = 2;
+	if (bLv >= 3) hero_per_damage += Math.ceil(0.12 * hero_atk);
+	// 霸者（对魔攻无效）：一阶受击时防御 ×1.25；二阶同一阶，并且受击时反击这一击伤害的 25%（没受伤就是 0）；三阶反击再加自身防御力的 25%（没受伤也有）
 	var tLv = (hasProof('tyrant') && !core.hasSpecial(enemy, 2)) ? lv : 0;
-	// 贤者：生命护盾——每场战斗第一次（三阶为前两次）受到的伤害减少 50%（二阶起改为抵消这一击，并造成怪物当前生命 25% 的伤害），之后受到的伤害 ×0.75
+	// 贤者：一阶受到的伤害 ×0.75；二阶同一阶，并且每次受击怪物损失当前生命的 25%；三阶同二阶，并且回复等量生命
 	var sLv = hasProof('sage') ? lv : 0;
-	var sageShields = sLv >= 3 ? 2 : 1; // 生命护盾次数：三阶 2 次
-	var hit = tLv ? core.battle_enemyInfo({ "def": Math.ceil(hero_def + hero_atk * 0.25) }, enemy).per_damage : per_damage;
-	var counter = tLv >= 3 ? Math.ceil(0.25 * hero_atk) + Math.ceil(0.1 * hero_atk) : (tLv == 2 ? Math.ceil(0.25 * hero_atk) : 0);
+	var hit = tLv ? core.battle_enemyInfo({ "def": Math.ceil(hero_def * 1.25) }, enemy).per_damage : per_damage;
+	var counter = tLv >= 2 ? Math.ceil(0.25 * hit) + (tLv >= 3 ? Math.ceil(0.25 * hero_def) : 0) : 0;
 	// 怪物打勇士一下；返回 true 表示怪物因此倒下
 	var enemyHit = function () {
+		var h = hit;
 		// 与实战顺序一致：先结算霸者反击，再结算伤害
 		if (counter) c_hp = Math.max(0, c_hp - counter);
 		if (sLv) {
-			if (sageShields > 0) {
-				// 生命护盾。一阶：这一次受到的伤害减少 50%；二阶起：抵消这一击，并对怪物造成其当前生命 25% 的伤害（不吸取、不回复）
-				sageShields--;
-				if (sLv >= 2) c_hp -= Math.ceil(c_hp * 0.25);
-				else damage += Math.floor(hit * 0.5);
-			} else damage += Math.floor(hit * 0.75);
-		} else damage += hit;
+			damage += Math.floor(h * 0.75);
+			if (sLv >= 2) {
+				var sageHurt = Math.ceil(c_hp * 0.25);
+				c_hp -= sageHurt;
+				if (sLv >= 3) damage -= sageHurt; // 回复等量生命
+			}
+		} else damage += h;
 		return c_hp <= 0;
 	};
 	// 勇士打怪物一下
@@ -892,6 +891,7 @@ var functions_d6ad677b_427a_4623_b50f_a445a3b0ef8a =
 		turn += 1;
 		if (turn >= mon_hp + 1) return null;
 		var heroDead = false;
+		// 二阶起勇者：每次攻击二连击
 		for (var h = 0; h < hero_turn; h++) { if (heroHit()) { heroDead = true; break; } }
 		if (heroDead) break;
 		for (var i = 0; i < mon_turn; i++) { if (enemyHit()) break; }

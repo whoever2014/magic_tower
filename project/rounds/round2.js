@@ -274,7 +274,7 @@ main.rounds[2] = {
       "\t[老人,man]二周目的勇者啊，上一次的旅程为你留下了一枚章。\\n选一枚带上吧，它会伴随你整段路。",
       {
        "type": "choices",
-       "text": "\t[选择你的章]勇者：攻击伤害增加25%；贤者：每场战斗第一次受到的伤害减少50%，之后减少25%；霸者：受击时防御按“当前防御 + 攻击的25%”计算（对魔法无效）。",
+       "text": "\t[选择你的章]勇者：每次攻击伤害×1.25；贤者：受到的伤害减少25%；霸者：受击时防御力×1.25（对魔法无效）。",
        "choices": [
         {
          "text": "勇者之章（镶有红宝石）",
@@ -424,12 +424,100 @@ main.rounds[2] = {
  },
  "floor_10": {
   "map": {
+   "1,4": 0,
+   "2,4": 0,
+   "3,4": 0,
+   "9,4": 0,
+   "10,4": 0,
+   "11,4": 0,
+   "2,5": 0,
+   "4,5": 0,
+   "5,5": 210,
+   "7,5": 210,
+   "8,5": 0,
+   "10,5": 0,
+   "5,6": 210,
+   "7,6": 210,
+   "5,7": 210,
+   "7,7": 210,
    "2,11": 0
   },
   "events": {
    "2,11": null,
+   "5,5": {
+    "trigger": null,
+    "enable": false,
+    "noPass": null,
+    "displayDamage": true,
+    "data": []
+   },
+   "7,5": {
+    "trigger": null,
+    "enable": false,
+    "noPass": null,
+    "displayDamage": true,
+    "data": []
+   },
+   "5,6": {
+    "trigger": null,
+    "enable": false,
+    "noPass": null,
+    "displayDamage": true,
+    "data": []
+   },
+   "7,6": {
+    "trigger": null,
+    "enable": false,
+    "noPass": null,
+    "displayDamage": true,
+    "data": []
+   },
+   "5,7": {
+    "trigger": null,
+    "enable": false,
+    "noPass": null,
+    "displayDamage": true,
+    "data": []
+   },
+   "7,7": {
+    "trigger": null,
+    "enable": false,
+    "noPass": null,
+    "displayDamage": true,
+    "data": []
+   },
    "6,7": [
     "\t[骷髅队长,skeletonCaptain]哈哈哈！小子，你的好日子到头了！\n早就听说有个愣头青在塔里横冲直撞——老子的骷髅军团等你很久了！\n弟兄们，给我上！",
+    {
+     "type": "show",
+     "loc": [
+      [
+       5,
+       5
+      ],
+      [
+       7,
+       5
+      ],
+      [
+       5,
+       6
+      ],
+      [
+       7,
+       6
+      ],
+      [
+       5,
+       7
+      ],
+      [
+       7,
+       7
+      ]
+     ],
+     "time": 500
+    },
     "\t[骷髅队长,skeletonCaptain]哼，前一个闯到这里的家伙运气好。\n……怪了，老子怎么总觉得，这话说过不止一回？",
     {
      "type": "move",
@@ -463,26 +551,116 @@ main.rounds[2] = {
      ]
     },
     {
-     "type": "openDoor",
-     "loc": [
-      4,
-      5
-     ]
-    },
-    {
-     "type": "openDoor",
-     "loc": [
-      8,
-      5
-     ]
-    },
-    {
      "type": "hide",
      "time": 0
     }
    ]
   },
   "afterBattle": {
+   "3,4": null,
+   "1,4": null,
+   "2,4": null,
+   "2,5": null,
+   "9,4": null,
+   "10,4": null,
+   "11,4": null,
+   "10,5": null,
+   "5,5": [
+    {
+     "type": "if",
+     "condition": "!core.enemyExists(5,5)&&!core.enemyExists(7,5)&&!core.enemyExists(5,6)&&!core.enemyExists(7,6)&&!core.enemyExists(5,7)&&!core.enemyExists(7,7)",
+     "true": [
+      {
+       "type": "openDoor",
+       "loc": [
+        6,
+        4
+       ]
+      }
+     ],
+     "false": []
+    }
+   ],
+   "7,5": [
+    {
+     "type": "if",
+     "condition": "!core.enemyExists(5,5)&&!core.enemyExists(7,5)&&!core.enemyExists(5,6)&&!core.enemyExists(7,6)&&!core.enemyExists(5,7)&&!core.enemyExists(7,7)",
+     "true": [
+      {
+       "type": "openDoor",
+       "loc": [
+        6,
+        4
+       ]
+      }
+     ],
+     "false": []
+    }
+   ],
+   "5,6": [
+    {
+     "type": "if",
+     "condition": "!core.enemyExists(5,5)&&!core.enemyExists(7,5)&&!core.enemyExists(5,6)&&!core.enemyExists(7,6)&&!core.enemyExists(5,7)&&!core.enemyExists(7,7)",
+     "true": [
+      {
+       "type": "openDoor",
+       "loc": [
+        6,
+        4
+       ]
+      }
+     ],
+     "false": []
+    }
+   ],
+   "7,6": [
+    {
+     "type": "if",
+     "condition": "!core.enemyExists(5,5)&&!core.enemyExists(7,5)&&!core.enemyExists(5,6)&&!core.enemyExists(7,6)&&!core.enemyExists(5,7)&&!core.enemyExists(7,7)",
+     "true": [
+      {
+       "type": "openDoor",
+       "loc": [
+        6,
+        4
+       ]
+      }
+     ],
+     "false": []
+    }
+   ],
+   "5,7": [
+    {
+     "type": "if",
+     "condition": "!core.enemyExists(5,5)&&!core.enemyExists(7,5)&&!core.enemyExists(5,6)&&!core.enemyExists(7,6)&&!core.enemyExists(5,7)&&!core.enemyExists(7,7)",
+     "true": [
+      {
+       "type": "openDoor",
+       "loc": [
+        6,
+        4
+       ]
+      }
+     ],
+     "false": []
+    }
+   ],
+   "7,7": [
+    {
+     "type": "if",
+     "condition": "!core.enemyExists(5,5)&&!core.enemyExists(7,5)&&!core.enemyExists(5,6)&&!core.enemyExists(7,6)&&!core.enemyExists(5,7)&&!core.enemyExists(7,7)",
+     "true": [
+      {
+       "type": "openDoor",
+       "loc": [
+        6,
+        4
+       ]
+      }
+     ],
+     "false": []
+    }
+   ],
    "6,2": [
     "\t[骷髅队长,skeletonCaptain]咳咳……输了就是输了，老子认。\n小子，身手不赖。上面那位伯爵可没老子这么讲道理，当心点。",
     "\t[骷髅队长,skeletonCaptain]当年那个家伙……一个人就把我们打穿了。\n一回，两回……老子记不清了。你和他……还真像啊。",

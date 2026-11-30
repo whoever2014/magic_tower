@@ -28,14 +28,14 @@ main.floors.base_11=
         "10,5": [
             {
                 "type": "choices",
-                "text": "\t[祭坛,blueShop]年轻的勇者啊，如果你可以供奉${(flag:buyTimeB11+6)*(flag:buyTimeB11+7)*10+20}金币的话，我可以提升你的能力！",
+                "text": "\t[祭坛,blueShop]年轻的勇者啊，如果你可以供奉${(flag:buyTimeB11+5)*(flag:buyTimeB11+6)*10+20}金币的话，我可以提升你的能力！",
                 "choices": [
                     {
                         "text": "攻击+8",
                         "action": [
                             {
                                 "type": "if",
-                                "condition": "status:money>=(flag:buyTimeB11+6)*(flag:buyTimeB11+7)*10+20",
+                                "condition": "status:money>=(flag:buyTimeB11+5)*(flag:buyTimeB11+6)*10+20",
                                 "true": [
                                     {
                                         "type": "setValue",
@@ -45,7 +45,7 @@ main.floors.base_11=
                                     {
                                         "type": "setValue",
                                         "name": "status:money",
-                                        "value": "status:money-((flag:buyTimeB11+6)*(flag:buyTimeB11+7)*10+20)"
+                                        "value": "status:money-((flag:buyTimeB11+5)*(flag:buyTimeB11+6)*10+20)"
                                     },
                                     {
                                         "type": "addValue",
@@ -71,7 +71,7 @@ main.floors.base_11=
                         "action": [
                             {
                                 "type": "if",
-                                "condition": "status:money>=(flag:buyTimeB11+6)*(flag:buyTimeB11+7)*10+20",
+                                "condition": "status:money>=(flag:buyTimeB11+5)*(flag:buyTimeB11+6)*10+20",
                                 "true": [
                                     {
                                         "type": "setValue",
@@ -81,7 +81,7 @@ main.floors.base_11=
                                     {
                                         "type": "setValue",
                                         "name": "status:money",
-                                        "value": "status:money-((flag:buyTimeB11+6)*(flag:buyTimeB11+7)*10+20)"
+                                        "value": "status:money-((flag:buyTimeB11+5)*(flag:buyTimeB11+6)*10+20)"
                                     },
                                     {
                                         "type": "addValue",

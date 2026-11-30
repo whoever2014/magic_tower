@@ -12,7 +12,7 @@ main.floors.floor_14=
     [  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1],
     [  1, 87,  0, 28,  1,  0, 87,  0,  1,  0,  0, 27,  1],
     [  1,  0,  0,  0,  1,  0,  0,  0, 81,213,  0, 21,  1],
-    [  1,  1, 85,  1,  1,  0,203,  0,  1,  0,218,  0,  1],
+    [  1,  1, 85,  1,  1,  0,  0,  0,  1,  0,203,  0,  1],
     [  1,  0,  0,  0,  1,  1, 82,  1,  1,  1, 81,  1,  1],
     [  1,221,  0,221,  1, 31,  0,  0,  1,  0,206,  0,  1],
     [  1,  1, 85,  1,  1,  0,214,  0, 81,  0,  0,  0,  1],
@@ -97,6 +97,15 @@ main.floors.floor_14=
                             },
                             "\t[老人,man]好好收着它。老朽的心愿，也算了了。",
                             {
+                                "type": "addValue",
+                                "name": "status:hp",
+                                "value": "1000"
+                            },
+                            {
+                                "type": "tip",
+                                "text": "体力 +1000"
+                            },
+                            {
                                 "type": "hide",
                                 "time": 500
                             },
@@ -163,6 +172,15 @@ main.floors.floor_14=
                                 "icon": "proof_brave"
                             },
                             "\t[老人,man]好好收着它。老朽的心愿，也算了了。",
+                            {
+                                "type": "addValue",
+                                "name": "status:hp",
+                                "value": "1000"
+                            },
+                            {
+                                "type": "tip",
+                                "text": "体力 +1000"
+                            },
                             {
                                 "type": "hide",
                                 "time": 500
@@ -231,6 +249,15 @@ main.floors.floor_14=
                             },
                             "\t[老人,man]好好收着它。老朽的心愿，也算了了。",
                             {
+                                "type": "addValue",
+                                "name": "status:hp",
+                                "value": "1000"
+                            },
+                            {
+                                "type": "tip",
+                                "text": "体力 +1000"
+                            },
+                            {
                                 "type": "hide",
                                 "time": 500
                             },
@@ -297,6 +324,15 @@ main.floors.floor_14=
                                 "icon": "proof_sage"
                             },
                             "\t[老人,man]好好收着它。老朽的心愿，也算了了。",
+                            {
+                                "type": "addValue",
+                                "name": "status:hp",
+                                "value": "1000"
+                            },
+                            {
+                                "type": "tip",
+                                "text": "体力 +1000"
+                            },
                             {
                                 "type": "hide",
                                 "time": 500
@@ -445,8 +481,12 @@ main.floors.floor_14=
     "width": 13,
     "height": 13,
     "autoEvent": {},
-    "bgmap": [],
-    "fgmap": [],
+    "bgmap": [
+
+],
+    "fgmap": [
+
+],
     "upFloor": [
         6,
         1
