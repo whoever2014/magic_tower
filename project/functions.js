@@ -841,39 +841,23 @@ var functions_d6ad677b_427a_4623_b50f_a445a3b0ef8a =
 	
 	var init_damage = 0;
 	var turn = 0;
-	var hero_turn = 1;
 	var c_hp = mon_hp;
 	var damage = 0;
-	var lv = core.getFlag('proof_lv', 0);
-	// 持有的章同时生效（勇者 / 贤者 / 霸者）
+	var lv = core.getFlag('proof_lv', 1);
+	// 持有的章同时生效（勇者 / 贤者 / 霸者），效果随章的阶数：一阶 10%、二阶 20%、三阶 30%（与实战 battle_heroInfo / battle_enemyAttack 一致）
 	var hasProof = function (k) { return core.plugin.hasProof ? core.plugin.hasProof(k) : String(core.getFlag('proof', '')).indexOf(k) >= 0; };
-	// 勇者：一阶每次攻击伤害 ×1.25；二阶同一阶，并且每次攻击都是二连击；三阶同二阶，并且每一击附加攻击力 12% 的真实伤害（与实战 battle_heroInfo 一致）
-	var bLv = hasProof('brave') ? lv : 0;
-	if (bLv) hero_per_damage += Math.ceil(0.25 * hero_per_damage);
-	if (bLv >= 2) hero_turn = 2;
-	if (bLv >= 3) hero_per_damage += Math.ceil(0.12 * hero_atk);
-	// 霸者（对魔攻无效）：一阶受击时防御 ×1.25；二阶同一阶，并且受击时反击这一击伤害的 25%（没受伤就是 0）；三阶反击再加自身防御力的 25%（没受伤也有）
-	var tLv = (hasProof('tyrant') && !core.hasSpecial(enemy, 2)) ? lv : 0;
-	// 贤者：一阶受到的伤害 ×0.75；二阶同一阶，并且每次受击怪物损失当前生命的 25%；三阶同二阶，并且回复等量生命
-	var sLv = hasProof('sage') ? lv : 0;
-	var hit = tLv ? core.battle_enemyInfo({ "def": Math.ceil(hero_def * 1.25) }, enemy).per_damage : per_damage;
-	var counter = tLv >= 2 ? Math.ceil(0.25 * hit) + (tLv >= 3 ? Math.ceil(0.25 * hero_def) : 0) : 0;
-	// 怪物打勇士一下；返回 true 表示怪物因此倒下
+	// 勇者：攻击伤害 +10%/20%/30%
+	if (hasProof('brave')) hero_per_damage += Math.ceil(hero_per_damage * lv / 10);
+	// 霸者（对魔攻无效）：受击时防御力 +10%/20%/30%
+	var tyrant = hasProof('tyrant') && !core.hasSpecial(enemy, 2);
+	// 贤者：受到的伤害 -10%/20%/30%
+	var sage = hasProof('sage');
+	var hit = tyrant ? core.battle_enemyInfo({ "def": Math.ceil(hero_def * (10 + lv) / 10) }, enemy).per_damage : per_damage;
+	// 怪物打勇士一下
 	var enemyHit = function () {
-		var h = hit;
-		// 与实战顺序一致：先结算霸者反击，再结算伤害
-		if (counter) c_hp = Math.max(0, c_hp - counter);
-		if (sLv) {
-			damage += Math.floor(h * 0.75);
-			if (sLv >= 2) {
-				var sageHurt = Math.ceil(c_hp * 0.25);
-				c_hp -= sageHurt;
-				if (sLv >= 3) damage -= sageHurt; // 回复等量生命
-			}
-		} else damage += h;
-		return c_hp <= 0;
+		damage += sage ? Math.floor(hit * (10 - lv) / 10) : hit;
 	};
-	// 勇士打怪物一下
+	// 勇士打怪物一下；返回 true 表示怪物倒下
 	var heroHit = function () {
 		c_hp = Math.max(0, c_hp - hero_per_damage);
 		return c_hp <= 0;
@@ -884,18 +868,14 @@ var functions_d6ad677b_427a_4623_b50f_a445a3b0ef8a =
 	}
 	else while (true) {
 		if (turn == 0 && core.hasSpecial(mon_special, 1)) {
-			var d0 = damage, dead = enemyHit();
+			var d0 = damage;
+			enemyHit();
 			init_damage += damage - d0;
-			if (dead) break;
 		}
 		turn += 1;
 		if (turn >= mon_hp + 1) return null;
-		var heroDead = false;
-		// 二阶起勇者：每次攻击二连击
-		for (var h = 0; h < hero_turn; h++) { if (heroHit()) { heroDead = true; break; } }
-		if (heroDead) break;
-		for (var i = 0; i < mon_turn; i++) { if (enemyHit()) break; }
-		if (c_hp <= 0) break;
+		if (heroHit()) break;
+		for (var i = 0; i < mon_turn; i++) enemyHit();
 	}
 
 	return {

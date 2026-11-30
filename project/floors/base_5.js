@@ -490,21 +490,21 @@ main.floors.base_5=
                         "type": "if",
                         "condition": "core.getFlag('proof_lv')==1",
                         "true": [
-                            "\t[仙子,fairy]你现在是【一阶勇者】。\n效果：每次攻击伤害×1.25。"
+                            "\t[仙子,fairy]你现在是【一阶勇者】。\n效果：攻击伤害+10%。"
                         ]
                     },
                     {
                         "type": "if",
                         "condition": "core.getFlag('proof_lv')==2",
                         "true": [
-                            "\t[仙子,fairy]你现在是【二阶勇者】。\n效果：每次攻击伤害×1.25；每次攻击都是二连击。"
+                            "\t[仙子,fairy]你现在是【二阶勇者】。\n效果：攻击伤害+20%。"
                         ]
                     },
                     {
                         "type": "if",
                         "condition": "core.getFlag('proof_lv')==3",
                         "true": [
-                            "\t[仙子,fairy]你现在是【三阶勇者】。\n效果：每次攻击伤害×1.25；每次攻击都是二连击；每一击附加攻击力12%的真实伤害（无视防御）。"
+                            "\t[仙子,fairy]你现在是【三阶勇者】。\n效果：攻击伤害+30%。"
                         ]
                     }
                 ]
@@ -517,21 +517,21 @@ main.floors.base_5=
                         "type": "if",
                         "condition": "core.getFlag('proof_lv')==1",
                         "true": [
-                            "\t[仙子,fairy]你现在是【一阶贤者】。\n效果：受到的伤害减少25%。"
+                            "\t[仙子,fairy]你现在是【一阶贤者】。\n效果：受到的伤害减少10%。"
                         ]
                     },
                     {
                         "type": "if",
                         "condition": "core.getFlag('proof_lv')==2",
                         "true": [
-                            "\t[仙子,fairy]你现在是【二阶贤者】。\n效果：受到的伤害减少25%；每次受到攻击，怪物损失当前生命的25%。"
+                            "\t[仙子,fairy]你现在是【二阶贤者】。\n效果：受到的伤害减少20%。"
                         ]
                     },
                     {
                         "type": "if",
                         "condition": "core.getFlag('proof_lv')==3",
                         "true": [
-                            "\t[仙子,fairy]你现在是【三阶贤者】。\n效果：受到的伤害减少25%；每次受到攻击，怪物损失当前生命的25%，并且你回复等量生命。"
+                            "\t[仙子,fairy]你现在是【三阶贤者】。\n效果：受到的伤害减少30%。"
                         ]
                     }
                 ]
@@ -544,21 +544,21 @@ main.floors.base_5=
                         "type": "if",
                         "condition": "core.getFlag('proof_lv')==1",
                         "true": [
-                            "\t[仙子,fairy]你现在是【一阶霸者】。\n效果：受击时防御力×1.25。对魔法攻击无效。"
+                            "\t[仙子,fairy]你现在是【一阶霸者】。\n效果：受击时防御力+10%。对魔法攻击无效。"
                         ]
                     },
                     {
                         "type": "if",
                         "condition": "core.getFlag('proof_lv')==2",
                         "true": [
-                            "\t[仙子,fairy]你现在是【二阶霸者】。\n效果：受击时防御力×1.25；受到伤害时反击这一击伤害的25%（没受伤不反击）。对魔法攻击无效。"
+                            "\t[仙子,fairy]你现在是【二阶霸者】。\n效果：受击时防御力+20%。对魔法攻击无效。"
                         ]
                     },
                     {
                         "type": "if",
                         "condition": "core.getFlag('proof_lv')==3",
                         "true": [
-                            "\t[仙子,fairy]你现在是【三阶霸者】。\n效果：受击时防御力×1.25；受到攻击时反击这一击伤害的25% + 自身防御力的25%（没受伤也会反击防御力的25%）。对魔法攻击无效。"
+                            "\t[仙子,fairy]你现在是【三阶霸者】。\n效果：受击时防御力+30%。对魔法攻击无效。"
                         ]
                     }
                 ]
