@@ -178,21 +178,17 @@
     z-index: 230;
 }
 
-#logoLabel {
-    margin-top: 8%;
-    font: bold 3rem STXingkai;
-    margin-left: auto;
-    margin-right: auto;
-}
-
-#versionLabel {
-    margin-top: -3%;
-    font-size: 1.2rem;
-    font-weight: bold;
+#logoLabel, #versionLabel {
+    display: none;
 }
 
 #floorNameLabel {
-    margin-top: 30px;
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    margin: 0;
+    transform: translateY(-50%);
     font-size: 1.6rem;
     font-weight: bold;
 }
