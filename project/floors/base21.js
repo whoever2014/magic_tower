@@ -26,7 +26,11 @@ main.floors.base21=
     "firstArrive": [],
     "events": {
         "6,5": [
-            "\t[老人,man]你的剑越强，攻击临界就越高。\n你的盾越强，防御临界就越低。"
+            "\t[老人,man]你的剑越强，攻击临界就越高。\n你的盾越强，防御临界就越低。",
+            {
+                "type": "hide",
+                "time": 500
+            }
         ]
     },
     "changeFloor": {

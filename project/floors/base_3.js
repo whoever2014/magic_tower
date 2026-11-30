@@ -26,7 +26,11 @@ main.floors.base_3=
     "firstArrive": [],
     "events": {
         "1,1": [
-            "\t[老人,man]这里是斗兽场，可怜的奴隶正在和丧尸武士大战。"
+            "\t[老人,man]这里是斗兽场，可怜的奴隶正在和丧尸武士大战。",
+            {
+                "type": "hide",
+                "time": 500
+            }
         ]
     },
     "changeFloor": {

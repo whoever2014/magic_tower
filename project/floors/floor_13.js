@@ -31,7 +31,11 @@ main.floors.floor_13=
             "noPass": null,
             "displayDamage": false,
             "data": [
-                "\t[老人,man]和法师作战很头痛吧？银盾可以减少魔法伤害。"
+                "\t[老人,man]和法师作战很头痛吧？银盾可以减少魔法伤害。",
+                {
+                    "type": "hide",
+                    "time": 500
+                }
             ]
         }
     },

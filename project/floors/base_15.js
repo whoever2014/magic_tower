@@ -26,7 +26,11 @@ main.floors.base_15=
     "firstArrive": [],
     "events": {
         "11,1": [
-            "\t[老人,man]地下12层的骑士们守护着隐藏的红钥匙。"
+            "\t[老人,man]地下12层的骑士们守护着隐藏的红钥匙。",
+            {
+                "type": "hide",
+                "time": 500
+            }
         ],
         "8,4": {
             "trigger": null,
