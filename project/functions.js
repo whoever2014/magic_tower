@@ -1824,9 +1824,6 @@ var functions_d6ad677b_427a_4623_b50f_a445a3b0ef8a =
 	//core.fillText('ui', "本作品使用 HTML5 魔塔样板" /*+ main.__VERSION__*/ , text_start, top + 80, "#FFFFFF", "bold 17px " + globalFont);
 	//core.fillText('ui', "（2.6.6 版）制作", text_start, top + 112);
 	//core.fillText('ui', "样板作者：艾之葵", text_start, top + 112 + 32);
-	//core.fillText('ui', "HTML5魔塔交流群：539113091", text_start, top + 112 + 2 * 32 + 16);
-	//core.fillText('ui', "更多 HTML5 魔塔作品", text_start, top + 112 + 3 * 32 + 16);
-	//core.fillText('ui', "尽在 h5mota.com", text_start, top + 112 + 4 * 32 + 16);
 	// TODO: 写自己的“关于”页面，每次增加32像素即可
 }
     }
