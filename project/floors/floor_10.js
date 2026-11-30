@@ -10,7 +10,7 @@ main.floors.floor_10=
     "item_ratio": 1,
     "map": [
     [  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1],
-    [  1,  0,  0,  0,  0,  0, 87,  0,  0,  0,  0,  0,  1],
+    [  1,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  1],
     [  1,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  1],
     [  1,  1,  1,  1,  1,  0,  0,  0,  1,  1,  1,  1,  1],
     [  1,209,209,209,  1,  1,  0,  1,  1,209,209,209,  1],
@@ -20,7 +20,7 @@ main.floors.floor_10=
     [  1,  0,209,  0,  1,  1, 83,  1,  1,  0,209,  0,  1],
     [  1,  1, 81,  1,  1,  0,  0,  0,  1,  1, 81,  1,  1],
     [  1,  0,  0,  1,  0,  0,  0,  0,  0,  1,  0,  0,  1],
-    [  1, 88,123, 81,253,  0,  0,  0,253, 81,  0, 32,  1],
+    [  1, 88,123, 81,253,  0, 87,  0,253, 81,  0, 32,  1],
     [  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1]
 ],
     "firstArrive": [],
@@ -80,13 +80,6 @@ main.floors.floor_10=
                 "time": 0
             }
         ],
-        "6,1": {
-            "trigger": null,
-            "enable": false,
-            "noPass": null,
-            "displayDamage": false,
-            "data": []
-        },
         "6,3": [
             "\t[骷髅队长,skeletonCaptain]什……什么！？弟兄们全趴下了！？\n好，好小子！老子亲自来会会你！",
             {
@@ -110,6 +103,13 @@ main.floors.floor_10=
             "noPass": null,
             "displayDamage": false,
             "data": []
+        },
+        "6,11": {
+            "trigger": null,
+            "enable": false,
+            "noPass": null,
+            "displayDamage": false,
+            "data": []
         }
     },
     "changeFloor": {
@@ -120,11 +120,11 @@ main.floors.floor_10=
                 11
             ]
         },
-        "6,1": {
+        "6,11": {
             "floorId": "floor_11",
             "loc": [
                 6,
-                1
+                11
             ]
         }
     },
@@ -142,7 +142,7 @@ main.floors.floor_10=
                 "loc": [
                     [
                         6,
-                        1
+                        11
                     ]
                 ],
                 "time": 500
@@ -335,7 +335,6 @@ main.floors.floor_10=
                 "steps": [
                     "right",
                     "right",
-                    "right",
                     "right"
                 ]
             },
@@ -346,21 +345,12 @@ main.floors.floor_10=
             {
                 "type": "move",
                 "loc": [
-                    6,
+                    5,
                     11
                 ],
                 "time": 0,
                 "steps": [
-                    "up",
-                    "up",
-                    "up",
-                    "up",
-                    "up",
-                    "up",
-                    "up",
-                    "up",
-                    "up",
-                    "up"
+                    "right"
                 ]
             }
         ],
@@ -550,7 +540,7 @@ main.floors.floor_10=
     ],
     "upFloor": [
         6,
-        1
+        11
     ],
     "width": 13,
     "height": 13,
