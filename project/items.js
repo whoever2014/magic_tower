@@ -70,6 +70,31 @@ var items_296f5d02_12fd_4166_a7c1_b5e830c9ee3a =
 			"name": "勇者之剑",
 			"text": null
 		},
+		"sword1Down": {
+			"cls": "items",
+			"name": "铁剑",
+			"text": null
+		},
+		"sword2Down": {
+			"cls": "items",
+			"name": "银剑",
+			"text": null
+		},
+		"sword3Down": {
+			"cls": "items",
+			"name": "骑士剑",
+			"text": null
+		},
+		"sword4Down": {
+			"cls": "items",
+			"name": "圣剑",
+			"text": null
+		},
+		"sword5Down": {
+			"cls": "items",
+			"name": "勇者之剑",
+			"text": null
+		},
 		"shield1": {
 			"cls": "items",
 			"name": "铁盾",
@@ -314,6 +339,11 @@ var items_296f5d02_12fd_4166_a7c1_b5e830c9ee3a =
 		"sword3": "core.status.hero.atk += 60;\ncore.setFlag('atkm', core.getFlag('atkm') + 30);",
 		"sword4": "core.status.hero.atk += 40;\ncore.setFlag('atkm', core.getFlag('atkm') + 40);\ncore.setFlag('antimage3', 1);",
 		"sword5": "core.status.hero.atk += 120;\ncore.setFlag('atkm', core.getFlag('atkm') + 50);",
+		"sword1Down": "core.status.hero.atk += 10;",
+		"sword2Down": "core.status.hero.atk += 20;",
+		"sword3Down": "core.status.hero.atk += 60;\ncore.setFlag('atkm', core.getFlag('atkm') + 30);",
+		"sword4Down": "core.status.hero.atk += 40;\ncore.setFlag('atkm', core.getFlag('atkm') + 40);\ncore.setFlag('antimage3', 1);",
+		"sword5Down": "core.status.hero.atk += 120;\ncore.setFlag('atkm', core.getFlag('atkm') + 50);",
 		"shield1": "core.status.hero.def += 10;\ncore.setFlag('defm', Math.min(core.getFlag('defm'), 25));",
 		"roundShield": "core.status.hero.def += 10;",
 		"shield2": "core.status.hero.def += 20;\ncore.setFlag('defm', Math.min(core.getFlag('defm'), 20));\ncore.setFlag('antimage', 1);",
@@ -345,6 +375,11 @@ var items_296f5d02_12fd_4166_a7c1_b5e830c9ee3a =
 		"sword3": "'，攻击力 +60'",
 		"sword4": "'，攻击力 +' + 40 + '，附加对法师的伤害'",
 		"sword5": "'，攻击力 +' + 120 + '，造成真实伤害'",
+		"sword1Down": "'，攻击力 +' + 10",
+		"sword2Down": "'，攻击力 +' + 20",
+		"sword3Down": "'，攻击力 +60'",
+		"sword4Down": "'，攻击力 +' + 40 + '，附加对法师的伤害'",
+		"sword5Down": "'，攻击力 +' + 120 + '，造成真实伤害'",
 		"shield1": "'，防御力 +' + 10",
 		"roundShield": "'，防御力 +' + 10",
 		"shield2": "'，防御力 +' + 20 + '，增强魔法抗性'",
@@ -384,6 +419,11 @@ var items_296f5d02_12fd_4166_a7c1_b5e830c9ee3a =
 		"sword3": "core.plugin.useEquipment(itemId)",
 		"sword4": "core.plugin.useEquipment(itemId)",
 		"sword5": "core.plugin.useEquipment(itemId)",
+		"sword1Down": "core.plugin.useEquipment(itemId)",
+		"sword2Down": "core.plugin.useEquipment(itemId)",
+		"sword3Down": "core.plugin.useEquipment(itemId)",
+		"sword4Down": "core.plugin.useEquipment(itemId)",
+		"sword5Down": "core.plugin.useEquipment(itemId)",
 		"shield0": "core.plugin.useEquipment(itemId)",
 		"shield1": "core.plugin.useEquipment(itemId)",
 		"roundShield": "core.plugin.useEquipment(itemId)",
@@ -424,6 +464,11 @@ var items_296f5d02_12fd_4166_a7c1_b5e830c9ee3a =
 		"sword3": "true",
 		"sword4": "true",
 		"sword5": "true",
+		"sword1Down": "true",
+		"sword2Down": "true",
+		"sword3Down": "true",
+		"sword4Down": "true",
+		"sword5Down": "true",
 		"shield0": "true",
 		"shield1": "true",
 		"roundShield": "true",

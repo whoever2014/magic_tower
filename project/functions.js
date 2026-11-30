@@ -514,7 +514,7 @@ var functions_d6ad677b_427a_4623_b50f_a445a3b0ef8a =
 			core.playSound('item.mp3');
 			if (itemId.startsWith("sword")) core.status.hero.battleAnimate = "sword"
 			// 记录当前武器/防具，供横屏右栏装备槽显示
-			if (/^sword\d+$/.test(itemId)) core.setFlag("curWeapon", itemId);
+			if (/^sword\d+(Down)?$/.test(itemId)) core.setFlag("curWeapon", itemId);
 			if (/^shield\d+$/.test(itemId) || itemId == "roundShield") core.setFlag("curArmor", itemId);
 
 			var todo = [];
@@ -1795,6 +1795,7 @@ var functions_d6ad677b_427a_4623_b50f_a445a3b0ef8a =
 		'redJewel', 'blueJewel', 'greenJewel', 'Lvupfly',
 		'redPotion', 'bluePotion', 'superPotion', 'poisonWine', 'weakWine',
 		'sword1', 'sword2', 'sword3', 'sword4', 'sword5',
+		'sword1Down', 'sword2Down', 'sword3Down', 'sword4Down', 'sword5Down',
 		'shield1', 'shield2', 'shield3', 'shield4', 'shield5',
 		// 在这里可以增加新的ID来进行统计个数，只能增加道具ID
 	];
