@@ -77,7 +77,7 @@ var enemys_fcae963b_31c9_42b4_b48c_bb48d09f3f80 =
 	"m51_skeletonCaptain": {"name":"骷髅队长","hp":100,"atk":65,"def":15,"money":30,"experience":0,"special":0,"animate":"sword"},
 	"m51_bluePriest": {"name":"初级法师","hp":60,"atk":32,"def":8,"money":5,"experience":0,"special":0,"animate":"water"},
 	"m51_yellowGuard": {"name":"初级卫兵","hp":50,"atk":48,"def":22,"money":12,"experience":0,"special":0},
-	"m51_blueGuard": {"name":"中级卫兵","hp":100,"atk":180,"def":110,"money":50,"experience":0,"special":0},
+	"m51_blueGuard": {"name":"中级卫兵","hp":242,"atk":220,"def":168,"money":50,"experience":0,"special":0},
 	"m51_redKing": {"name":"魔王Zeno","hp":8000,"atk":5000,"def":1000,"money":500,"experience":0,"special":0,"animate":"sword"},
 	"m51_whiteKing": {"name":"魔法警卫","hp":230,"atk":450,"def":100,"money":100,"experience":0,"special":16,"animate":"magic"}
 }
