@@ -42,7 +42,7 @@ var enemys_fcae963b_31c9_42b4_b48c_bb48d09f3f80 =
 	"darkKnight": {"name":"骑士领主","hp":480,"atk":680,"def":160,"money":100,"experience":3,"special":null,"cri":50,"damage":0,"value":null,"animate":"sword"},
 	"yellowKing": {"name":"魔法将军","hp":1200,"atk":1120,"def":440,"money":125,"experience":2,"special":0,"cri":0,"animate":"hmagic"},
 	"greenKing": {"name":"魔法元帅","hp":1200,"atk":840,"def":380,"money":100,"experience":1,"special":15,"cri":null,"animate":"hmagic","value":200},
-	"blueKnight": {"name":"骑士","hp":160,"atk":348,"def":148,"money":45,"experience":2,"special":null,"cri":30,"animate":"sword"},
+	"blueKnight": {"name":"骑士","hp":180,"atk":348,"def":148,"money":45,"experience":2,"special":null,"cri":30,"animate":"sword"},
 	"steelRock": {"name":"铁怪","hp":48,"atk":248,"def":236,"money":50,"experience":1,"special":null,"cri":0},
 	"badHero": {"name":"自己","hp":0,"atk":0,"def":0,"money":0,"experience":0,"special":0,"cri":0,"animate":"sword"},
 	"redKing": {"name":"魔王Zeno","hp":8000,"atk":5000,"def":1000,"money":500,"experience":3,"special":0,"cri":0,"weakPercent":10,"animate":"sword"},
