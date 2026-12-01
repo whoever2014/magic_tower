@@ -33,7 +33,7 @@ var enemys_fcae963b_31c9_42b4_b48c_bb48d09f3f80 =
 	"brownWizard": {"name":"灵巫师","hp":360,"atk":288,"def":144,"money":35,"experience":1,"special":[2,15],"value":50,"range":null,"cri":0,"animate":"wind"},
 	"redWizard": {"name":"红衣大法师","hp":440,"atk":448,"def":144,"money":45,"experience":2,"special":[2,15],"value":100,"zoneSquare":false,"cri":0,"animate":"bomb","displayIdInBook":"great_magician"},
 	"yellowGuard": {"name":"初级守卫","hp":64,"atk":48,"def":26,"money":16,"experience":1,"special":0,"cri":0},
-	"blueGuard": {"name":"中级守卫","hp":120,"atk":220,"def":140,"money":35,"experience":1,"special":0,"cri":0},
+	"blueGuard": {"name":"中级守卫","hp":242,"atk":220,"def":168,"money":35,"experience":1,"special":0,"cri":0},
 	"redGuard": {"name":"高级守卫","hp":240,"atk":660,"def":620,"money":100,"experience":1,"special":0,"cri":0},
 	"swordsman": {"name":"步兵","hp":180,"atk":248,"def":82,"money":30,"experience":1,"special":0,"cri":0,"animate":"sword"},
 	"soldier": {"name":"冥战士","hp":308,"atk":214,"def":158,"money":30,"experience":1,"special":0,"cri":0,"value":null},
