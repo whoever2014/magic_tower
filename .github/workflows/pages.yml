@@ -33,6 +33,10 @@ jobs:
           # 版本号换成提交号，脚本和图片的 ?v= 跟着变，玩家不会拿到旧缓存
           sed -i "s/this.version = \"[^\"]*\"/this.version = \"${GITHUB_SHA::7}\"/" _site/main.js
           grep -n 'this.version = ' _site/main.js
+          # main.js 和 styles.css 本身也带上提交号：普通刷新拿到新的 index.html 后就会请求新文件，不会用缓存里的旧版
+          sed -i "s/src='main.js'/src='main.js?v=${GITHUB_SHA::7}'/; s/href='styles.css'/href='styles.css?v=${GITHUB_SHA::7}'/" _site/index.html
+          grep -n "main.js?v=" _site/index.html
+          grep -n "styles.css?v=" _site/index.html
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
