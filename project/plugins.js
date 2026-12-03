@@ -1863,6 +1863,11 @@ var plugins_bb40132b_638b_4a9f_b028_d3fe47acc8d1 =
 			core.insertAction(core.clone(end.action), null, null, null, true);
 		return r;
 	};
+	// 换层一律瞬间，没有过场时间：楼梯、传送阵、事件里的换层都一样（参照 50 层魔塔）。楼层数据里写的 time 不起作用
+	var _changeFloorInfo = core.events._changeFloor_getInfo;
+	core.events._changeFloor_getInfo = function (floorId, stair, heroLoc, time) {
+		return _changeFloorInfo.call(this, floorId, stair, heroLoc, 0);
+	};
 	var _afterChangeFloorB16 = core.events.afterChangeFloor;
 	core.events.afterChangeFloor = function (floorId, fromLoad) {
 		var r = _afterChangeFloorB16.apply(this, arguments);
