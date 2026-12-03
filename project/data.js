@@ -539,25 +539,6 @@ var data_a1e2fb4a_e986_4524_b0da_9b7ba7c0874d =
 												]
 											},
 											{
-												"case": "3",
-												"action": [
-													{
-														"type": "playSound",
-														"name": "confirm.mp3"
-													},
-													{
-														"type": "if",
-														"condition": "!core.isReplaying()",
-														"true": [
-															{
-																"type": "function",
-																"function": "function(){\ncore.chooseReplayFile()\n}"
-															}
-														]
-													}
-												]
-											},
-											{
 												"case": "5",
 												"action": [
 													{
@@ -855,91 +836,6 @@ var data_a1e2fb4a_e986_4524_b0da_9b7ba7c0874d =
 								]
 							},
 							{
-								"case": "keyboard",
-								"keycode": 82,
-								"action": [
-									{
-										"type": "comment",
-										"text": "录像回放"
-									},
-									{
-										"type": "if",
-										"condition": "(flag:startChosen>0)",
-										"true": [
-											{
-												"type": "if",
-												"condition": "(flag:startChosen==3)",
-												"true": [
-													{
-														"type": "playSound",
-														"name": "confirm.mp3"
-													},
-													{
-														"type": "if",
-														"condition": "!core.isReplaying()",
-														"true": [
-															{
-																"type": "function",
-																"function": "function(){\ncore.chooseReplayFile()\n}"
-															}
-														]
-													}
-												],
-												"false": [
-													{
-														"type": "hideImage",
-														"code": 5,
-														"time": 0
-													},
-													{
-														"type": "setValue",
-														"name": "flag:startChosen",
-														"value": "3"
-													},
-													{
-														"type": "showImage",
-														"code": 5,
-														"image": "startCursorSmall.png",
-														"loc": [
-															168,
-															0
-														],
-														"opacity": 1,
-														"time": 0
-													},
-													{
-														"type": "playSound",
-														"name": "cursor.mp3"
-													}
-												]
-											}
-										],
-										"false": [
-											{
-												"type": "setValue",
-												"name": "flag:startChosen",
-												"value": "3"
-											},
-											{
-												"type": "showImage",
-												"code": 5,
-												"image": "startCursorSmall.png",
-												"loc": [
-													168,
-													0
-												],
-												"opacity": 1,
-												"time": 0
-											},
-											{
-												"type": "playSound",
-												"name": "cursor.mp3"
-											}
-										]
-									}
-								]
-							},
-							{
 								"case": "mouse",
 								"px": [
 									212,
@@ -948,199 +844,6 @@ var data_a1e2fb4a_e986_4524_b0da_9b7ba7c0874d =
 								"py": [
 									232,
 									271
-								],
-								"action": [
-									{
-										"type": "comment",
-										"text": "录像回放"
-									},
-									{
-										"type": "if",
-										"condition": "(flag:startChosen>0)",
-										"true": [
-											{
-												"type": "if",
-												"condition": "(flag:startChosen==3)",
-												"true": [
-													{
-														"type": "playSound",
-														"name": "confirm.mp3"
-													},
-													{
-														"type": "if",
-														"condition": "!core.isReplaying()",
-														"true": [
-															{
-																"type": "function",
-																"function": "function(){\ncore.chooseReplayFile()\n}"
-															}
-														]
-													}
-												],
-												"false": [
-													{
-														"type": "hideImage",
-														"code": 5,
-														"time": 0
-													},
-													{
-														"type": "setValue",
-														"name": "flag:startChosen",
-														"value": "3"
-													},
-													{
-														"type": "showImage",
-														"code": 5,
-														"image": "startCursorSmall.png",
-														"loc": [
-															168,
-															0
-														],
-														"opacity": 1,
-														"time": 0
-													},
-													{
-														"type": "playSound",
-														"name": "cursor.mp3"
-													}
-												]
-											}
-										],
-										"false": [
-											{
-												"type": "setValue",
-												"name": "flag:startChosen",
-												"value": "3"
-											},
-											{
-												"type": "showImage",
-												"code": 5,
-												"image": "startCursorSmall.png",
-												"loc": [
-													168,
-													0
-												],
-												"opacity": 1,
-												"time": 0
-											},
-											{
-												"type": "playSound",
-												"name": "cursor.mp3"
-											}
-										]
-									}
-								]
-							},
-							{
-								"case": "mouse",
-								"px": [
-									44,
-									203
-								],
-								"py": [
-									280,
-									319
-								],
-								"action": [
-									{
-										"type": "comment",
-										"text": "游戏说明"
-									},
-									{
-										"type": "if",
-										"condition": "(flag:startChosen>0)",
-										"true": [
-											{
-												"type": "if",
-												"condition": "(flag:startChosen==4)",
-												"true": [
-													{
-														"type": "playSound",
-														"name": "confirm.mp3"
-													},
-													{
-														"type": "showImage",
-														"code": 6,
-														"image": "instructions.png",
-														"loc": [
-															0,
-															0
-														],
-														"opacity": 1,
-														"time": 0
-													},
-													{
-														"type": "wait"
-													},
-													{
-														"type": "hideImage",
-														"code": 6,
-														"time": 0
-													}
-												],
-												"false": [
-													{
-														"type": "hideImage",
-														"code": 5,
-														"time": 0
-													},
-													{
-														"type": "setValue",
-														"name": "flag:startChosen",
-														"value": "4"
-													},
-													{
-														"type": "showImage",
-														"code": 5,
-														"image": "startCursorSmall.png",
-														"loc": [
-															0,
-															48
-														],
-														"opacity": 1,
-														"time": 0
-													},
-													{
-														"type": "playSound",
-														"name": "cursor.mp3"
-													}
-												]
-											}
-										],
-										"false": [
-											{
-												"type": "setValue",
-												"name": "flag:startChosen",
-												"value": "4"
-											},
-											{
-												"type": "showImage",
-												"code": 5,
-												"image": "startCursorSmall.png",
-												"loc": [
-													0,
-													48
-												],
-												"opacity": 1,
-												"time": 0
-											},
-											{
-												"type": "playSound",
-												"name": "cursor.mp3"
-											}
-										]
-									}
-								]
-							},
-							{
-								"case": "mouse",
-								"px": [
-									212,
-									371
-								],
-								"py": [
-									280,
-									319
 								],
 								"action": [
 									{
@@ -1190,7 +893,7 @@ var data_a1e2fb4a_e986_4524_b0da_9b7ba7c0874d =
 														"image": "startCursorSmall.png",
 														"loc": [
 															168,
-															48
+															0
 														],
 														"opacity": 1,
 														"time": 0
@@ -1214,7 +917,7 @@ var data_a1e2fb4a_e986_4524_b0da_9b7ba7c0874d =
 												"image": "startCursorSmall.png",
 												"loc": [
 													168,
-													48
+													0
 												],
 												"opacity": 1,
 												"time": 0
