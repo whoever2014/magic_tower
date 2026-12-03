@@ -185,6 +185,11 @@ var plugins_bb40132b_638b_4a9f_b028_d3fe47acc8d1 =
 		if (ov.props) for (var k in ov.props) { if (ov.props[k] === '__delete__') delete f[k]; else f[k] = core.clone(ov.props[k]); }
 		return f;
 	};
+	// 网页版的发布设置（project/release.js）：只开放一部分楼层，通往外面的出口封掉。本地 main.release 是 null，什么都不改
+	loadRoundFile('project/release.js');
+	this.release = main.mode == 'play' ? main.release : null;
+	if (this.release) for (var fid in this.release.overlay || {})
+		if (core.floors[fid]) core.floors[fid] = this.applyOverlay(core.floors[fid], this.release.overlay[fid]);
 	var ROUND_BASE = {}, ROUND_TOUCHED = {};
 	this.roundNow = 1;
 	// 把楼层数据切到第 n 周目（1 = 一周目本体）。rebuild=true 时同时重建当前游戏里这些楼层的地图状态（新开局用）
@@ -203,6 +208,8 @@ var plugins_bb40132b_638b_4a9f_b028_d3fe47acc8d1 =
 		core.plugin.roundNow = n;
 		return Object.keys(ids);
 	};
+	// 有没有第 n 周目：网页版发布时不带二周目差异文件（见 tools/build-web.sh），只能玩一周目
+	this.hasRound = function (n) { return n == 1 || !!main.rounds[n]; };
 	// 一周目本体（编辑器保存二周目差异时要用）
 	this.roundBase = function (id) { return ROUND_BASE[id] || core.floors[id]; };
 	// 编辑器用：从一周目切到其他周目前，把当前（一周目）所有楼层记为本体
@@ -230,6 +237,16 @@ var plugins_bb40132b_638b_4a9f_b028_d3fe47acc8d1 =
 		var res = _drawRecordRound.apply(this, arguments);
 		if (keep) core.floors[id] = keep;
 		return res;
+	};
+	// 没有这个周目的数据（网页版没有二周目）时，这个周目的存档读不了：读进来会是“一周目地图 + 二周目 flag”；
+	// 网页版只开放一部分楼层时，停在别的楼层的存档也读不了
+	var _loadAfterGetRound = core.control._doSL_load_afterGet;
+	core.control._doSL_load_afterGet = function (id, data) {
+		var f = data && data.hero && data.hero.flags, r = f ? (f.round || (f.round2 == 1 ? 2 : 1)) : 1;
+		if (!core.plugin.hasRound(r)) return core.drawTip('网页版只有一周目，读不了' + (r == 2 ? '二' : r) + '周目的存档');
+		var rel = core.plugin.release;
+		if (rel && rel.floors && data && !rel.floors.test(data.floorId)) return core.drawTip('网页版只有主塔 0–20 层，读不了这个存档');
+		return _loadAfterGetRound.apply(this, arguments);
 	};
 	// 之前被这样污染过的二周目存档：差异格上存的如果还是一周目的内容，就当作没改过（读出来用二周目的）
 	this.healRoundSave = function (data) {
@@ -1833,8 +1850,17 @@ var plugins_bb40132b_638b_4a9f_b028_d3fe47acc8d1 =
 		var r = _afterBattleZeno.apply(this, arguments);
 		if (rid == 'redKing' && core.status.floorId == 'base_17')
 			core.insertAction([{ "type": "sleep", "time": 300 }, { "type": "function", "function": "function(){\ncore.plugin.openB17();\n}" }], null, null, null, true);
-		if (rid == 'magicDragon' && core.getFlag('round2', 0) != 1)
-			core.insertAction([{ "type": "setCurtain", "color": [0, 0, 0, 1], "time": 500 }, { "type": "function", "async": true, "function": "function(){\ncore.plugin.enterRound2();\n}" }], null, null, null, true);
+		if (rid == 'magicDragon' && core.getFlag('round2', 0) != 1) {
+			if (core.plugin.hasRound(2))
+				core.insertAction([{ "type": "setCurtain", "color": [0, 0, 0, 1], "time": 500 }, { "type": "function", "async": true, "function": "function(){\ncore.plugin.enterRound2();\n}" }], null, null, null, true);
+			// 网页版没有二周目：一周目到此通关，回标题
+			else
+				core.insertAction([{ "type": "setCurtain", "color": [0, 0, 0, 1], "time": 500 }, "\t[一周目通关]恭喜你打败了巨龙！\n网页版只有一周目，到这里就结束了，感谢游玩。", { "type": "function", "function": "function(){\ncore.plugin.achUnlock('finalWin');\n}" }, { "type": "restart" }], null, null, null, true);
+		}
+		// 网页版只开放一部分楼层：打倒最后的怪就是结尾（project/release.js 的 end）
+		var end = core.plugin.release && core.plugin.release.end;
+		if (end && rid == end.enemy && core.status.floorId == end.floorId)
+			core.insertAction(core.clone(end.action), null, null, null, true);
 		return r;
 	};
 	var _afterChangeFloorB16 = core.events.afterChangeFloor;
@@ -3211,6 +3237,20 @@ var plugins_bb40132b_638b_4a9f_b028_d3fe47acc8d1 =
 		// 通关时可能马上结束游戏，不弹提示框，只记录
 		try { if (!core.isReplaying()) { core.setGlobal('ach_finalWin', true); core.setGlobal('achAny', 1); } } catch (e) { main.log(e); }
 		return _win.apply(this, arguments);
+	};
+	// 通关后的成绩上传（剩余体力作分数）发到自己服务器的 /games/upload.php，排行榜见 zlink.blog/games/rank.html。
+	// 引擎原来不记录 ID 时也会传一条体力为 1 的匿名成绩，会混进排行榜：不记录就不传
+	var _doUpload = core.events._gameOver_doUpload;
+	core.events._gameOver_doUpload = function (username, ending, norank) {
+		if (username == null) return core.events._gameOver_confirmDownload(ending);
+		return _doUpload.apply(this, arguments);
+	};
+	// 引擎通关后会问“要不要评分”并跳到 h5mota 的 /score.php，自己的服务器没有这个页面：直接回标题
+	var _askRate = core.events._gameOver_askRate;
+	core.events._gameOver_askRate = function (ending) {
+		if (ending == null || core.status.extraEvent) return _askRate.apply(this, arguments);
+		core.ui.closePanel();
+		core.restart();
 	};
 
 	// 旧存档没有记录当前武器/防具（左栏装备槽会显示“无”）：读档后按“地图上已被拿走的剑盾”推断一次。

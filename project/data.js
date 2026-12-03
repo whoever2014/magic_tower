@@ -1387,42 +1387,59 @@ var data_a1e2fb4a_e986_4524_b0da_9b7ba7c0874d =
 				],
 				"false": [
 					{
-						"type": "choices",
-						"text": "\t[选择模式]一周目：从主塔 0 层开始。\n二周目：直接从二周目的主塔 0 层开始。",
-						"choices": [
+						"type": "comment",
+						"text": "网页版没有二周目：没有别的可选（二周目、荣誉）时直接开一周目"
+					},
+					{
+						"type": "if",
+						"condition": "core.plugin.hasRound(2)||core.getGlobal('achAny', 0)==1",
+						"true": [
 							{
-								"text": "一周目",
-								"action": [
+								"type": "choices",
+								"text": "\t[选择模式]一周目：从主塔 0 层开始。${core.plugin.hasRound(2)?'\\n二周目：直接从二周目的主塔 0 层开始。':''}",
+								"choices": [
 									{
-										"type": "function",
-										"function": "function(){\ncore.firstData.floorId = 'floor_0';\ncore.setFlag('round2', 0);\ncore.setFlag('round', 1);\ncore.plugin.applyRound(1, true);\n// 一周目开局：手持勇者之剑与勇者之盾（3 楼被魔王夺走）\ncore.status.hero.atk = 130;\ncore.status.hero.def = 130;\ncore.setFlag('curWeapon', 'sword5');\ncore.setFlag('curArmor', 'shield5');\ncore.setFlag('startGear', 1);\ncore.status.hero.battleAnimate = 'sword';\n}"
+										"text": "一周目",
+										"action": [
+											{
+												"type": "insert",
+												"name": "一周目开局"
+											}
+										]
+									},
+									{
+										"text": "二周目",
+										"condition": "core.plugin.hasRound(2)",
+										"action": [
+											{
+												"type": "function",
+												"function": "function(){\ncore.firstData.floorId = 'floor_0';\ncore.setFlag('round2', 1);\ncore.setFlag('round', 2);\n// 二周目：一周目楼层 + project/rounds/round2.js 里的差异\ncore.plugin.applyRound(2, true);\n}"
+											}
+										]
+									},
+									{
+										"text": "荣誉",
+										"color": [
+											255,
+											221,
+											0,
+											1
+										],
+										"condition": "core.getGlobal('achAny', 0)==1",
+										"action": [
+											{
+												"type": "function",
+												"function": "function(){\ncore.firstData.floorId = 'honor';\ncore.setFlag('round2', 0);\ncore.setFlag('round', 1);\ncore.plugin.applyRound(1, true);\n}"
+											}
+										]
 									}
 								]
-							},
+							}
+						],
+						"false": [
 							{
-								"text": "二周目",
-								"action": [
-									{
-										"type": "function",
-										"function": "function(){\ncore.firstData.floorId = 'floor_0';\ncore.setFlag('round2', 1);\ncore.setFlag('round', 2);\n// 二周目：一周目楼层 + project/rounds/round2.js 里的差异\ncore.plugin.applyRound(2, true);\n}"
-									}
-								]
-							},
-							{
-								"text": "荣誉",
-								"color": [
-									255,
-									221,
-									0,
-									1
-								],
-								"condition": "core.getGlobal('achAny', 0)==1",
-								"action": [
-									{
-										"type": "function",
-										"function": "function(){\ncore.firstData.floorId = 'honor';\ncore.setFlag('round2', 0);\ncore.setFlag('round', 1);\ncore.plugin.applyRound(1, true);\n}"
-									}
-								]
+								"type": "insert",
+								"name": "一周目开局"
 							}
 						]
 					}

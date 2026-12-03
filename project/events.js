@@ -957,6 +957,12 @@ var events_c12a15a8_c380_4b28_8144_256cba95f760 =
 				]
 			}
 		],
-		"战斗动画": null
+		"战斗动画": null,
+		"一周目开局": [
+			{
+				"type": "function",
+				"function": "function(){\ncore.firstData.floorId = 'floor_0';\ncore.setFlag('round2', 0);\ncore.setFlag('round', 1);\ncore.plugin.applyRound(1, true);\n// 一周目开局：手持勇者之剑与勇者之盾（3 楼被魔王夺走）\ncore.status.hero.atk = 130;\ncore.status.hero.def = 130;\ncore.setFlag('curWeapon', 'sword5');\ncore.setFlag('curArmor', 'shield5');\ncore.setFlag('startGear', 1);\ncore.status.hero.battleAnimate = 'sword';\n}"
+			}
+		]
 	}
 }

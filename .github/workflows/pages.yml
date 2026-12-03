@@ -1,11 +1,16 @@
 name: Deploy to GitHub Pages
 
-# 推送 main 时发布游戏：只发布运行需要的文件，编辑器（_server、editor.html、server.py）和工具不发布。
+# 发布网页版。网页版固定从发布分支拼（RELEASE），不是 main 上正在开发的版本；
+# 只发布运行需要的文件，编辑器（_server、editor.html、server.py）和工具不发布。
+# Pages 只允许从 main 部署，所以由推送 main 或手动运行触发；发布分支修了 bug 后在 Actions 里手动运行一次。
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
+
+env:
+  RELEASE: release/v1.0
 
 permissions:
   contents: read
@@ -22,21 +27,15 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: ${{ env.RELEASE }}
 
       - name: Setup Pages
         uses: actions/configure-pages@v4
 
       - name: Collect runtime files
-        run: |
-          mkdir -p _site
-          cp -R index.html main.js styles.css logo.png logoDefault.png hkbdt.ttf ubuntu.ttf libs project _site/
-          # 版本号换成提交号，脚本和图片的 ?v= 跟着变，玩家不会拿到旧缓存
-          sed -i "s/this.version = \"[^\"]*\"/this.version = \"${GITHUB_SHA::7}\"/" _site/main.js
-          grep -n 'this.version = ' _site/main.js
-          # main.js 和 styles.css 本身也带上提交号：普通刷新拿到新的 index.html 后就会请求新文件，不会用缓存里的旧版
-          sed -i "s/src='main.js'/src='main.js?v=${GITHUB_SHA::7}'/; s/href='styles.css'/href='styles.css?v=${GITHUB_SHA::7}'/" _site/index.html
-          grep -n "main.js?v=" _site/index.html
-          grep -n "styles.css?v=" _site/index.html
+        # 拼网页版（只放运行需要的文件、切成网页版设置），版本号用发布分支的提交号；详见脚本开头
+        run: tools/build-web.sh _site "$(git rev-parse --short=7 HEAD)"
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
