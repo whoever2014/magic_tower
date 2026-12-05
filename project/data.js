@@ -712,7 +712,7 @@ var data_a1e2fb4a_e986_4524_b0da_9b7ba7c0874d =
 														"code": 5,
 														"image": "startCursorSmall.png",
 														"loc": [
-															0,
+															84,
 															0
 														],
 														"opacity": 1,
@@ -736,7 +736,7 @@ var data_a1e2fb4a_e986_4524_b0da_9b7ba7c0874d =
 												"code": 5,
 												"image": "startCursorSmall.png",
 												"loc": [
-													0,
+													84,
 													0
 												],
 												"opacity": 1,
@@ -753,8 +753,8 @@ var data_a1e2fb4a_e986_4524_b0da_9b7ba7c0874d =
 							{
 								"case": "mouse",
 								"px": [
-									44,
-									203
+									128,
+									287
 								],
 								"py": [
 									232,
@@ -797,7 +797,7 @@ var data_a1e2fb4a_e986_4524_b0da_9b7ba7c0874d =
 														"code": 5,
 														"image": "startCursorSmall.png",
 														"loc": [
-															0,
+															84,
 															0
 														],
 														"opacity": 1,
@@ -821,7 +821,7 @@ var data_a1e2fb4a_e986_4524_b0da_9b7ba7c0874d =
 												"code": 5,
 												"image": "startCursorSmall.png",
 												"loc": [
-													0,
+													84,
 													0
 												],
 												"opacity": 1,
@@ -838,12 +838,12 @@ var data_a1e2fb4a_e986_4524_b0da_9b7ba7c0874d =
 							{
 								"case": "mouse",
 								"px": [
-									212,
-									371
+									128,
+									287
 								],
 								"py": [
-									232,
-									271
+									280,
+									319
 								],
 								"action": [
 									{
@@ -892,8 +892,8 @@ var data_a1e2fb4a_e986_4524_b0da_9b7ba7c0874d =
 														"code": 5,
 														"image": "startCursorSmall.png",
 														"loc": [
-															168,
-															0
+															84,
+															48
 														],
 														"opacity": 1,
 														"time": 0
@@ -916,8 +916,8 @@ var data_a1e2fb4a_e986_4524_b0da_9b7ba7c0874d =
 												"code": 5,
 												"image": "startCursorSmall.png",
 												"loc": [
-													168,
-													0
+													84,
+													48
 												],
 												"opacity": 1,
 												"time": 0
