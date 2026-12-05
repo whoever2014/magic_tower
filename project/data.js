@@ -571,10 +571,10 @@ var data_a1e2fb4a_e986_4524_b0da_9b7ba7c0874d =
 													{
 														"type": "showImage",
 														"code": 5,
-														"image": "startCursorLarge.png",
+														"image": "startCursorSmall.png",
 														"loc": [
-															0,
-															0
+															84,
+															-48
 														],
 														"opacity": 1,
 														"time": 0
@@ -588,8 +588,8 @@ var data_a1e2fb4a_e986_4524_b0da_9b7ba7c0874d =
 							{
 								"case": "mouse",
 								"px": [
-									44,
-									371
+									128,
+									287
 								],
 								"py": [
 									184,
@@ -632,10 +632,10 @@ var data_a1e2fb4a_e986_4524_b0da_9b7ba7c0874d =
 													{
 														"type": "showImage",
 														"code": 5,
-														"image": "startCursorLarge.png",
+														"image": "startCursorSmall.png",
 														"loc": [
-															0,
-															0
+															84,
+															-48
 														],
 														"opacity": 1,
 														"time": 0
@@ -656,10 +656,10 @@ var data_a1e2fb4a_e986_4524_b0da_9b7ba7c0874d =
 											{
 												"type": "showImage",
 												"code": 5,
-												"image": "startCursorLarge.png",
+												"image": "startCursorSmall.png",
 												"loc": [
-													0,
-													0
+													84,
+													-48
 												],
 												"opacity": 1,
 												"time": 0
