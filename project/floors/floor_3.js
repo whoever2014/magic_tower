@@ -258,126 +258,40 @@ main.floors.floor_3=
         },
         "6,1": [
             {
-                "type": "if",
-                "condition": "core.getBlockCls(6,3)=='terrains'",
-                "true": [
+                "type": "choices",
+                "text": "\t[贪婪之神,blueShop]开门仅要500金币！",
+                "choices": [
                     {
-                        "type": "choices",
-                        "text": "\t[贪婪之神,blueShop]开门仅要500金币！",
-                        "choices": [
+                        "text": "开门",
+                        "action": [
                             {
-                                "text": "开门",
-                                "action": [
+                                "type": "if",
+                                "condition": "status:money>=500",
+                                "true": [
                                     {
-                                        "type": "if",
-                                        "condition": "status:money>=500",
-                                        "true": [
-                                            {
-                                                "type": "setValue",
-                                                "name": "status:money",
-                                                "value": "status:money-500"
-                                            },
-                                            {
-                                                "type": "openDoor",
-                                                "loc": [
-                                                    6,
-                                                    3
-                                                ]
-                                            },
-                                            {
-                                                "type": "exit"
-                                            }
-                                        ],
-                                        "false": [
-                                            "\t[贪婪之神,blueShop]真穷！算了，少收你点钱吧。",
-                                            {
-                                                "type": "setValue",
-                                                "name": "status:money",
-                                                "value": "0"
-                                            },
-                                            {
-                                                "type": "openDoor",
-                                                "loc": [
-                                                    6,
-                                                    3
-                                                ]
-                                            },
-                                            {
-                                                "type": "exit"
-                                            }
-                                        ]
+                                        "type": "setValue",
+                                        "name": "status:money",
+                                        "value": "status:money-500"
+                                    }
+                                ],
+                                "false": [
+                                    "\t[贪婪之神,blueShop]真穷！算了，少收你点钱吧。",
+                                    {
+                                        "type": "setValue",
+                                        "name": "status:money",
+                                        "value": "0"
                                     }
                                 ]
                             },
                             {
-                                "text": "离开",
-                                "action": [
-                                    {
-                                        "type": "exit"
-                                    }
+                                "type": "openDoor",
+                                "loc": [
+                                    6,
+                                    3
                                 ]
-                            }
-                        ]
-                    }
-                ]
-            },
-            {
-                "type": "choices",
-                "text": "\t[贪婪之神,blueShop]年轻的勇者啊，如果你可以供奉金币的话，我可以提升你的能力！",
-                "choices": [
-                    {
-                        "text": "攻击+1",
-                        "action": [
+                            },
                             {
-                                "type": "if",
-                                "condition": "status:money>=20",
-                                "true": [
-                                    {
-                                        "type": "setValue",
-                                        "name": "status:atk",
-                                        "value": "status:atk+1"
-                                    },
-                                    {
-                                        "type": "setValue",
-                                        "name": "status:money",
-                                        "value": "status:money-20"
-                                    },
-                                    {
-                                        "type": "playSound",
-                                        "name": "shop.mp3"
-                                    }
-                                ],
-                                "false": [
-                                    "\t[贪婪之神,blueShop]你的金币不足！"
-                                ]
-                            }
-                        ]
-                    },
-                    {
-                        "text": "防御+2",
-                        "action": [
-                            {
-                                "type": "if",
-                                "condition": "status:money>=20",
-                                "true": [
-                                    {
-                                        "type": "setValue",
-                                        "name": "status:def",
-                                        "value": "status:def+2"
-                                    },
-                                    {
-                                        "type": "setValue",
-                                        "name": "status:money",
-                                        "value": "status:money-20"
-                                    },
-                                    {
-                                        "type": "playSound",
-                                        "name": "shop.mp3"
-                                    }
-                                ],
-                                "false": [
-                                    "\t[贪婪之神,blueShop]你的金币不足！"
-                                ]
+                                "type": "exit"
                             }
                         ]
                     },
@@ -400,10 +314,6 @@ main.floors.floor_3=
                     6,
                     3
                 ]
-            },
-            {
-                "type": "hide",
-                "time": 0
             }
         ]
     },
